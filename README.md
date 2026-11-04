@@ -1,5 +1,13 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## Secret-scanning pre-commit hook
+
+`.githooks/pre-commit` runs [Gitleaks](https://github.com/gitleaks/gitleaks) on the staged changes and blocks a commit that holds a secret. It and `.gitleaks.toml` are copies; the masters live in the `network-config` repo. Change the master first, then copy it here.
+
+- **Setup, once per clone:** `brew install gitleaks`, then `git config core.hooksPath .githooks`. The `prepare` script sets the same path on `npm install`, but install also runs the `postinstall` decrypt script, so set it by hand on a fresh clone. Before the first commit in a clone, check that `git config core.hooksPath` prints `.githooks`.
+- ⛔ **Never skip or switch off the hook** (people and agents alike): no `--no-verify`, no `-n`, no unsetting `core.hooksPath`.
+- A false positive gets an `[[allowlists]]` entry with a `description` in `.gitleaks.toml`, approved by the repo owner. Inline `gitleaks:allow` comments are ignored, and the hook refuses a commit while a `.gitleaksignore` exists.
+
 ## Getting Started
 
 First, run the development server:

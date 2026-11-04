@@ -1,0 +1,14 @@
+# Gitleaks config. Master copy: network-config/.gitleaks.toml.
+# Copied from the master on 2026-11-03. Change the master first, then copy it here.
+# Extends the built-in default rules. Every [[allowlists]] entry needs a description that says
+# why the match is safe, and the operator approves it. No .gitleaksignore, no inline gitleaks:allow.
+
+[extend]
+useDefault = true
+
+# Example shape (keep commented until the operator approves a real entry):
+# [[allowlists]]
+# description = "Why this match is not a secret"
+# paths = ['''^path/to/file$''']
+# regexTarget = "match"
+# regexes = ['''exact-pattern''']

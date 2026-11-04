@@ -1,0 +1,44 @@
+#!/bin/zsh
+# Secret guard: blocks a commit whose staged changes contain a secret (Gitleaks).
+# Master copy: network-config/.githooks/pre-commit. Setup per clone:
+#   brew install gitleaks && git config core.hooksPath .githooks
+# Copied from the master on 2026-11-03. Change the master first, then copy it here.
+# ⛔ Never bypass: no --no-verify, no -n, no unsetting core.hooksPath.
+# A false positive gets an [[allowlists]] entry with a description in .gitleaks.toml,
+# approved by the operator. Inline gitleaks:allow comments are ignored.
+emulate -L zsh
+setopt no_unset pipe_fail
+
+# git from a GUI or an agent may lack Homebrew on PATH (A1).
+path=(/opt/homebrew/bin $path)
+
+if ! command -v gitleaks >/dev/null 2>&1; then
+  print -u2 "pre-commit: gitleaks not found. Install it: brew install gitleaks"
+  exit 1
+fi
+
+top=$(git rev-parse --show-toplevel) || exit 1
+cd "$top" || exit 1
+
+# .gitleaksignore is experimental and carries no reason (A2); Gitleaks would load it silently.
+if [[ -e .gitleaksignore ]] || git ls-files --cached --error-unmatch .gitleaksignore >/dev/null 2>&1; then
+  print -u2 "pre-commit: .gitleaksignore is not allowed. Use an [[allowlists]] entry in .gitleaks.toml."
+  exit 1
+fi
+
+config=()
+[[ -f .gitleaks.toml ]] && config=(--config .gitleaks.toml)
+
+# Print only the rule, file and line of each finding; never the secret or the line (A3).
+gitleaks git --staged --redact --no-banner --log-level error --ignore-gitleaks-allow \
+  $config --exit-code 1 \
+  --report-format template \
+  --report-template =(print -rn -- '{{ range . }}  {{ .RuleID }}  {{ .File }}:{{ .StartLine }}
+{{ end }}') \
+  --report-path - .
+rc=$?
+if (( rc != 0 )); then
+  print -u2 "pre-commit: Gitleaks blocked this commit (exit $rc). Remove the secret from the staged changes."
+  exit 1
+fi
+exit 0

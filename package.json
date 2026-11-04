@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "prepare": "[ \"$(git rev-parse --show-toplevel 2>/dev/null)\" = \"$(pwd -P)\" ] && git config core.hooksPath .githooks || true",
     "postinstall": "sh decrypt-files.sh ./public/enc",
     "encrypt": "sh encrypt-files.sh ./public/enc",
     "dev": "next dev",
