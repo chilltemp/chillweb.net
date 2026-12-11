@@ -1,0 +1,79 @@
+{
+  "ids": {
+    "prefix": "CW",
+    "legacyPrefixes": [],
+    "idNextSince": "2026-12-10"
+  },
+  "integrationBranch": "main",
+  "queue": {
+    "path": "docs/proposals/_implementation-order.md",
+    "columns": [
+      "#",
+      "Item",
+      "Sprint",
+      "Status",
+      "Notes"
+    ],
+    "sprints": [
+      "current",
+      "next",
+      "future"
+    ],
+    "notesCap": 100
+  },
+  "formatter": null,
+  "checks": {
+    "plan": "soft",
+    "phase": "soft",
+    "postMerge": [
+      {
+        "name": "queue",
+        "run": [
+          "~/.agents/skills/queue/scripts/queue.sh",
+          "check"
+        ]
+      },
+      {
+        "name": "index",
+        "run": [
+          "~/.agents/skills/index/scripts/index.sh",
+          "check"
+        ]
+      }
+    ]
+  },
+  "adopted": {
+    "core": 2,
+    "ticket": 4,
+    "rule-archive": 5,
+    "plan-check": 4,
+    "decision": 4,
+    "queue": 7,
+    "delegate": 3,
+    "provider": 3,
+    "frontmatter": 2,
+    "index": 2
+  },
+  "tickets": {
+    "format": "frontmatter"
+  },
+  "delegate": {
+    "adapter": "claude-code",
+    "reviews": {
+      "codex": {
+        "phase": "adversarial-review phase {id} --phase {phase}",
+        "bug": "adversarial-review bug {id}"
+      },
+      "opus": {
+        "phase": "adversarial-review opus phase {id} --phase {phase}",
+        "bug": "adversarial-review opus bug {id}"
+      }
+    },
+    "review": [
+      "codex"
+    ]
+  },
+  "provider": [
+    "~/.agents/skills/tracker/scripts/tracker.sh"
+  ]
+}

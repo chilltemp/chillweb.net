@@ -46,3 +46,6 @@ _pagefind/
 # files that should be encrypted in git
 /public/enc/*
 !/public/enc/*.enc
+
+# scratch for agents and the tracker skills
+.tmp/
