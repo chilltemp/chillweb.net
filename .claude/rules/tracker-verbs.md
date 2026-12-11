@@ -34,6 +34,17 @@ operator" is the site's owner.
   for it, and the ticket stays as the requirements doc. Planning may update the ticket's tags,
   then runs `queue sync-tags`, which copies them to the plan's row. The plan's last phase sets
   the ticket's `status: fixed` (or `abandoned`) in its closeout, then runs `index generate`.
+- **Ruling:** apply the operator's ruling on a ticket with
+  `ticket rule <id> debt|correct|wontfix|reopen --via "<their words>"` (the `ticket` skill). It
+  moves or closes the ticket, adds the dated ruling, retitles it (not on `wontfix`), moves or marks
+  its index entry and updates its queue row and inbound links, in one change. `reopen` reverses a
+  ruling the same way.
+- **Archiving:** `ticket archive <id>…`, or `--closed` for every ✅ and ⛔ row, does the
+  four-part archive in one change. A row with outstanding work refuses: give the work its own
+  row first, then pass `--outstanding-in <id>`. A provisionally-done row refuses until its
+  provisional decisions are ruled. A plan row's planned ticket archives with its plan, once it
+  is closed. `--closed` leaves a row whose Item is under `history` or `archive.keep`, with the
+  reason. Then fix by hand each path its notes list as text: only links are repointed.
 - **Tags:** this repo has no Tags vocabulary yet (`tags` is unset in `docs/tracker.json`). ⛔ Ask
   the operator before adding one; each value is then recorded with
   `tracker tag add <field|tag> <value> "<description>" --approved "<their words>"`.

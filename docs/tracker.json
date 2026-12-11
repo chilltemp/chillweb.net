@@ -28,7 +28,8 @@
   },
   "adopted": {
     "core": 2,
-    "ticket": 4
+    "ticket": 4,
+    "rule-archive": 5
   },
   "tickets": {
     "format": "frontmatter"
