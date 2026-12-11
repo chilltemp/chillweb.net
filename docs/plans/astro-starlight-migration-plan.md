@@ -8,7 +8,7 @@ approved:
 
 # Plan: Move the site from Nextra to Astro + Starlight (CW-1)
 
-**Status:** Phase 0 ✅ · Phase 1 ✅ · Phase 2 ⬜ · Phase 3 ⬜ · Phase 4 ⬜ · Phase 5 ⬜ · Phase 6 ⬜
+**Status:** Phase 0 ✅ · Phase 1 ✅ · Phase 2 🔒 · Phase 3 ⬜ · Phase 4 ⬜ · Phase 5 ⬜ · Phase 6 ⬜
 
 Requirements: [the CW-1 proposal](../proposals/astro-starlight-migration.md). Rebuild the site on
 Astro + Starlight with every page, image and URL kept, bring every dependency current (the held
@@ -371,7 +371,7 @@ path in the URL list returns its page in `npm run preview`, and every internal l
 page opens its target; search finds a phrase from each section; spot screenshots of one page per
 section beside the live site.
 
-**Completion log** — _status: ⬜ not started_
+**Completion log** — _status: 🔒 blocked (was ⬜ not started)_
 
 ## Phase 3 — Dependencies
 
@@ -510,3 +510,7 @@ with an agent at their side. It starts once Phase 5 has merged into `cw-1-astro`
 **Status:** ✅ overturned · for phase 5
 **Options:** A: push the cut-over branch for a Vercel preview deployment, check it, then the owner switches the framework preset and merges · B: local build and preview only, then the owner switches the preset and merges **Recommend:** A, because a preview runs Vercel's own build, Analytics and paths before main changes; it needs one branch push, which the owner approves
 **Ruling** (operator, relayed by the Director, 2026-12-10): "5. B" → local build and preview only, no Vercel preview push; the owner switches the Vercel preset, merges and pushes, then checks the live site
+
+### D6: Is Starlight's default dark theme right to build on? Screenshots of the placeholder home page and the sample page (homepage/common), dark mode, desktop and 390 px, are in the hand-back; preview it with npm run preview in the cw-1-astro worktree. Starlight's theme selector starts on Auto (the OS's choice), with no setting to start dark: a forced-dark default needs a small override. With no custom CSS the black line-art logo is barely visible on the dark header (the old site tinted it with a CSS filter), and headings are white, not the old green.
+**Status:** ❓ open · for phase 2
+**Options:** A: build on it as is · B: restyle first (a new ticket) · C: build on it, plus two small tweaks in Phase 2: force dark by default and tint the logo as the old site did **Recommend:** A, because it is the least to keep current, the point of the move, and D4 already ruled restyling a later ticket; if the near-invisible logo or the Auto theme bothers you, C fixes just those two with a few lines
