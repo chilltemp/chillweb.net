@@ -46,6 +46,22 @@ operator" is the site's owner.
   for it, and the ticket stays as the requirements doc. Planning may update the ticket's tags,
   then runs `queue sync-tags`, which copies them to the plan's row. The plan's last phase sets
   the ticket's `status: fixed` (or `abandoned`) in its closeout, then runs `index generate`.
+- **Check the queue** after editing it: `queue check` (the `queue` skill) checks the columns,
+  the Notes cap, the ticket Tags, planned tickets, each plan's **Status:** line against its
+  completion logs, `Next: Phase`, 🔒 rows and their `Open:` ids, duplicate ids, the
+  provisionally-done rows, the Status legend and a half-made hold. Fix
+  what it finds in the queue or the plan, never in the config.
+- **Tags** are never copied by hand: `queue sync-tags` writes each ticket's tags in order and
+  copies them to its row, a plan row included (**A ticket's plan:**).
+- **What can run:** `queue ready` lists what can run now, and why the rest can't; `--director`
+  keeps only approved phases and approved bug runs. It skips a held row (`✋ on hold`), with the
+  operator's words. Of the Notes it reads only `Blocked: …` and a question (`Open: …`): a finding
+  on the row, which `checks.plan: strict` skips and soft only lists. Read the Notes yourself for
+  anything else, and run `plan check` on a row with no plan. It only reports: core's **Sprint**
+  rule says who places a row, and its **Status** rule who holds one.
+- **What the operator owes:** `queue report --decisions` lists the `## Decisions` entries, and the
+  questions no entry holds: an open row's `Open: …`, and a ticket at `gate: needs-decision`. A
+  question written any other way isn't in it.
 - **Ruling:** apply the operator's ruling on a ticket with
   `ticket rule <id> debt|correct|wontfix|reopen --via "<their words>"` (the `ticket` skill). It
   moves or closes the ticket, adds the dated ruling, retitles it (not on `wontfix`), moves or marks

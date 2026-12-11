@@ -31,7 +31,8 @@
     "ticket": 4,
     "rule-archive": 5,
     "plan-check": 4,
-    "decision": 4
+    "decision": 4,
+    "queue": 7
   },
   "tickets": {
     "format": "frontmatter"
