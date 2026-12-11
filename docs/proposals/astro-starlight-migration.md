@@ -46,5 +46,8 @@ Rebuild the site on [Astro](https://astro.build) with the
 - Update all documentation: the README, `AGENTS.md`, and the site's own notes pages that describe
   the build.
 
-The plan is [astro-starlight-migration-plan.md](../plans/astro-starlight-migration-plan.md); its
-`## Decisions` section holds the questions the owner owes.
+The plan is [astro-starlight-migration-plan.md](../plans/astro-starlight-migration-plan.md). Its
+`## Decisions` section holds the owner's rulings of 2026-12-10: the new site replaces Nextra in place
+on one branch that merges only at the cut-over, every URL stays except the `/nextjs/` notes (moved to
+a "This site" section, with redirects), Starlight's default dark theme first, and the cut-over
+checked by a local build and preview.
