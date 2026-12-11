@@ -42,7 +42,8 @@
     "plan-check": 4,
     "decision": 4,
     "queue": 7,
-    "delegate": 3
+    "delegate": 3,
+    "provider": 3
   },
   "tickets": {
     "format": "frontmatter"
@@ -62,5 +63,8 @@
     "review": [
       "codex"
     ]
-  }
+  },
+  "provider": [
+    "~/.agents/skills/tracker/scripts/tracker.sh"
+  ]
 }
