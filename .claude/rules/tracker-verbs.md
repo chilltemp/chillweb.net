@@ -20,6 +20,15 @@ operator" is the site's owner.
 
 ## Plans
 
+- **Readiness:** `plan check <id>` (the `plan-check` skill) lists what stops a plan running: a
+  🔒 phase, an unrun Phase 0, open decisions, `TBD`/`TODO` in Build or Acceptance, an open
+  question or a blocker in the queue Notes, the guess cap. Run it before queueing a plan, and
+  tell the operator what it found.
+- **Approval:** "queue up <id> …" from the operator is the approval. Record it with
+  `plan approve <id> --via "<their words>" --phases <list|all>`; ⛔ never approve on your own
+  judgment, and never ask the operator to say "I approve". An approval also covers merging each
+  approved phase's finished work into the integration branch.
+
 <a id="tickets"></a>
 
 ## Queue and tickets

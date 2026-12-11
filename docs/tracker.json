@@ -29,7 +29,8 @@
   "adopted": {
     "core": 2,
     "ticket": 4,
-    "rule-archive": 5
+    "rule-archive": 5,
+    "plan-check": 4
   },
   "tickets": {
     "format": "frontmatter"
