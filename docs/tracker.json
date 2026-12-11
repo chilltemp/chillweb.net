@@ -4,7 +4,7 @@
     "legacyPrefixes": [],
     "idNextSince": "2026-12-10"
   },
-  "integrationBranch": "main",
+  "integrationBranch": "cw-1-astro",
   "queue": {
     "path": "docs/proposals/_implementation-order.md",
     "columns": [

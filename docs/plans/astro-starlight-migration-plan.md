@@ -2,8 +2,8 @@
 id: CW-1
 approved:
   date: 2026-12-10
-  via: "phase 0 yes"
-  phases: "0"
+  via: "approve phases 1-5"
+  phases: 1-5
 ---
 
 # Plan: Move the site from Nextra to Astro + Starlight (CW-1)
