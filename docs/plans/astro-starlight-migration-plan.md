@@ -8,7 +8,7 @@ approved:
 
 # Plan: Move the site from Nextra to Astro + Starlight (CW-1)
 
-**Status:** Phase 0 ⬜ · Phase 1 ⬜ · Phase 2 ⬜ · Phase 3 ⬜ · Phase 4 ⬜ · Phase 5 ⬜
+**Status:** Phase 0 ⬜ · Phase 1 ⬜ · Phase 2 ⬜ · Phase 3 ⬜ · Phase 4 ⬜ · Phase 5 ⬜ · Phase 6 ⬜
 
 Requirements: [the CW-1 proposal](../proposals/astro-starlight-migration.md). Rebuild the site on
 Astro + Starlight with every page, image and URL kept, bring every dependency current (the held
@@ -22,9 +22,9 @@ majors included, the `zod` pin and `build-search-index.sh` gone), and update all
   completion log when you start.
 - **`main` deploys, so the new site is built on one long-lived branch (D1).** Phase 0 is a spike: it
   changes no site file, and its log merges into `main` like any phase. Phases 1–5 replace Nextra in
-  place on the branch `cw-1-astro`, which merges into `main` only at the cut-over, after Phase 5's
-  hand-back and the owner's word. Until then the Nextra site on `main` stays the deployed one.
-  ⛔ No push and no Vercel change from any phase; Phase 5's only under its own operator gate.
+  place on the branch `cw-1-astro`, which merges into `main` only at the cut-over: Phase 6, the
+  owner's own step, after Phase 5's hand-back. Until then the Nextra site on `main` stays the
+  deployed one. ⛔ No push and no Vercel change from Phases 0–5; Phase 6 is the owner's.
 - **The branch is the integration branch for Phases 1–5.** It is set up once, before Phase 1
   ([The `cw-1-astro` branch](#the-cw-1-astro-branch)): its own `docs/tracker.json` names
   `"integrationBranch": "cw-1-astro"`, so the tracker verbs treat it as `main` for this work.
@@ -94,7 +94,7 @@ G2–G8 → record what differs in the completion log, rewrite the affected phas
 `## Decisions` entry for any choice that is the owner's.
 
 **Acceptance criteria:** each gate marked pass or fail with its evidence (a link to the docs or
-release page, or the scratch project's output); the versions for Phase 1 listed; Phases 1–5
+release page, or the scratch project's output); the versions for Phase 1 listed; Phases 1–6
 confirmed or rewritten.
 
 **Completion log** — _status: ⬜ not started_
@@ -113,7 +113,8 @@ and the owner has approved Phase 1, and before `delegate-phase` launches it.
 3. Check: `delegate-phase CW-1 --repo <worktree> --dry-run` offers Phase 1, its worker's worktree
    based on `cw-1-astro`; `queue check` and `plan check CW-1` run clean there.
 
-At the cut-over, Phase 5 sets `integrationBranch` back to `main` before the merge.
+It stays `cw-1-astro` through Phase 5's merge; Phase 6 sets it back to `main` before the cut-over
+merge.
 
 ## Phase 1 — Build: Starlight replaces Next in place
 
@@ -237,11 +238,12 @@ in `npm run preview`; `index check` passes.
 
 **Completion log** — _status: ⬜ not started_
 
-## Phase 5 — Cut-over
+## Phase 5 — Cut-over ready
 
 **Provisional:** written from Phase 0's expected outcomes.
 
-**Goal:** The Astro site is the deployed site, and the Nextra one is gone.
+**Goal:** `cw-1-astro` is ready to become `main`: current with `main`, built as Astro on Vercel,
+and checked locally end to end (D5).
 
 **Build:**
 
@@ -249,23 +251,44 @@ in `npm run preview`; `index check` passes.
   is clean; site files resolve toward the branch.
 - Commit a `vercel.json` with `"framework": "astro"` (and any build settings G6 found), so the
   branch builds as Astro whatever the project's preset says.
-- Set `"integrationBranch"` in `docs/tracker.json` back to `main`.
+- ⛔ Leave `"integrationBranch": "cw-1-astro"` as it is: this phase's `phase check` and
+  `phase merged` run against `cw-1-astro`. Phase 6 sets it back.
 - Check the result locally (D5): from a clean install (`npm ci`, which decrypts `public/enc`),
   `npm run build` and `npm run preview`, covering every path in the URL list, internal links, the
   `/nextjs/*` redirects, search, the encrypted images and logo, and the Analytics script in the
-  page head. The phase hands back on that evidence.
-- ⛔ **Operator gate, after the hand-back (D5):** the owner switches the project's framework preset
-  to Astro in Vercel's dashboard, merges `cw-1-astro` into `main` and pushes `main`, which deploys.
-  The owner then checks the live site (the URL list, redirects, search, images, Analytics), and the
-  result is added to this phase's completion log. The proposal's frontmatter becomes
-  `status: fixed`, then `index generate`; the `cw-1-astro` worktree and branch are removed.
-- **Rollback:** revert the cut-over merge on `main` and push the revert, and set the Vercel preset
-  back to Next.js; Vercel redeploys the Nextra site.
+  page head. The phase hands back on that evidence, and the Director merges it into `cw-1-astro`.
 
-**Acceptance criteria:** the hand-back's evidence covers every path in the URL list, internal links,
-the redirects, search, the encrypted images and the Analytics script; the branch has no Next or
-Nextra file or package; `npm audit` clean; `docs/tracker.json` names `main`. After the owner's push,
-the live site passes the same checks.
+**Acceptance criteria:** the hand-back's evidence covers every path in the URL list, internal
+links, the redirects, search, the encrypted images and the Analytics script; the branch has no Next
+or Nextra file or package; `npm audit` clean; `vercel.json` names the Astro framework.
+
+**Completion log** — _status: ⬜ not started_
+
+## Phase 6 — Go live (the owner)
+
+**Provisional:** written from Phase 0's expected outcomes.
+
+**Goal:** The Astro site is the deployed site, and the Nextra one is gone.
+
+**Build:** ⛔ An operator gate (D5), never delegated: the owner works it, in their own session or
+with an agent at their side. It starts once Phase 5 has merged into `cw-1-astro`.
+
+- In the `cw-1-astro` worktree, set `"integrationBranch"` in `docs/tracker.json` back to `main`,
+  and commit.
+- The owner switches the project's framework preset to Astro in Vercel's dashboard, merges
+  `cw-1-astro` into `main` and pushes `main`, which deploys.
+- Check the live site: every path in the URL list, internal links, the `/nextjs/*` redirects,
+  search, the encrypted images and logo, and Analytics receiving page views. Record the result in
+  this phase's completion log.
+- Close: the proposal's frontmatter becomes `status: fixed`, then `index generate`; the status line
+  and the queue row go ✅; the `cw-1-astro` worktree and branch are removed.
+- **Rollback:** first set the Vercel preset (and any build setting changed) back to Next.js, then
+  revert the cut-over merge on `main` and push the revert, so Vercel builds the Nextra site with
+  Next's settings. If a deployment ran before the preset was restored, redeploy the revert in
+  Vercel once it is.
+
+**Acceptance criteria:** the live site passes Phase 5's checks, and Analytics records a visit;
+`main`'s `docs/tracker.json` names `main`; the proposal is `status: fixed`.
 
 **Completion log** — _status: ⬜ not started_
 
