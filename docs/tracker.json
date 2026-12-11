@@ -1,0 +1,32 @@
+{
+  "ids": {
+    "prefix": "CW",
+    "legacyPrefixes": [],
+    "idNextSince": null
+  },
+  "integrationBranch": "main",
+  "queue": {
+    "path": "docs/proposals/_implementation-order.md",
+    "columns": [
+      "#",
+      "Item",
+      "Sprint",
+      "Status",
+      "Notes"
+    ],
+    "sprints": [
+      "current",
+      "next",
+      "future"
+    ],
+    "notesCap": 100
+  },
+  "formatter": null,
+  "checks": {
+    "plan": "soft",
+    "phase": "soft"
+  },
+  "adopted": {
+    "core": 2
+  }
+}
