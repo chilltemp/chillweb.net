@@ -49,8 +49,14 @@ Read the current docs and release notes, not model memory. Gates:
   Astro integration (`@vercel/analytics/astro`) that works in Starlight's head or a component
   override; the Node version Vercel builds with meets Astro's minimum; and, from Vercel's docs, a
   project's Root Directory setting can build `astro/` (for D1 and D5).
-- **G7 — Encrypted files.** `decrypt-files.sh` output in `public/enc` is served by Astro as it is by
-  Next (logo `/enc/code.svg`, the favicons), with the `postinstall` and `encrypt` scripts unchanged.
+- **G7 — Encrypted files.** `decrypt-files.sh` decrypts each `.enc` beside itself and reads
+  `.env.local` from the working directory. Work out how `astro/` gets the `.enc` inputs and its
+  plaintext (copy the `.enc` files into `astro/public/enc` and run the script there, or point Astro's
+  `publicDir` at the root `public/`), and that Astro serves the plaintext (logo `/enc/code.svg`,
+  the favicons) as Next does.
+- **G8 — URLs and links.** Astro's `build.format` and `trailingSlash` settings, and Vercel's, give
+  the current paths (`/homepage/common`, no trailing slash). The pages' relative links (`./common`,
+  `./img/…`) resolve the same from Starlight's output, or the content move rewrites them.
 
 **On fail:** G1 → stop the plan and take it to the owner (another framework, or stay on Nextra).
 G2–G7 → record what differs in the completion log, rewrite the affected phases, and add a
@@ -64,6 +70,8 @@ confirmed or rewritten.
 
 ## Phase 1 — Build: the Starlight site in `astro/`
 
+**Provisional:** written from Phase 0's expected outcomes and D1's recommended layout (`astro/`).
+
 **Goal:** A Starlight site in `astro/` that builds locally with the site's chrome, before any
 content moves.
 
@@ -74,18 +82,22 @@ content moves.
   apple-touch icon the current `src/app/layout.tsx` links, the Expressive Code theme Phase 0 chose,
   and the look D4 settles.
 - Vercel Analytics 2 as Phase 0's G6 found it.
-- Encrypted files: `astro/package.json` runs the root `decrypt-files.sh` into `astro/public/enc`
-  (or the layout D1 settles), with `encrypt` as today.
-- Keep the root's Nextra files and scripts as they are; add `astro/` to the root
-  `eslint.config.mjs` ignores so `npm run lint` at the root doesn't lint it.
+- Encrypted files as G7 settled. ⛔ Before any plaintext lands in `astro/`, the root `.gitignore`
+  ignores it as it does `/public/enc/*` (for the copy layout: `/astro/public/enc/*` with
+  `!/astro/public/enc/*.enc`); `git status` shows no decrypted file.
+- Keep the root's Nextra files and scripts as they are. Before scaffolding, exclude `astro/` (and
+  `.tmp/`) from the root `tsconfig.json` (its `**/*.ts` include would compile Astro's files in the
+  Nextra build) and from the root `eslint.config.mjs`.
 
 **Acceptance criteria:** `npm run build` in `astro/` succeeds and `npm run preview` shows the empty
 site with logo, favicons and search box; the root `npm run build` and `npm run lint` still pass
-unchanged.
+unchanged; `git status` shows no decrypted file.
 
 **Completion log** — _status: 🔒 blocked (was ⬜ not started)_
 
 ## Phase 2 — Content move
+
+**Provisional:** written from Phase 0's expected outcomes and D1's recommended layout (`astro/`).
 
 **Goal:** Every page and image in the Starlight site, at the same URL.
 
@@ -96,17 +108,22 @@ unchanged.
 - Frontmatter and syntax as Phase 0's G2 and G4 mapped them: a `title` on every page,
   `sidebar.label` for `sidebarTitle`, code-block titles, the `/regex/` markers.
 - The sidebar as G3 found it.
+- Internal links as G8 settled: every relative link (`./common`, `./img/…`; about 18 across
+  `homepage/`, `scanner/` and `uptime_kuma/`) resolves to the same target as on the live site.
 - Write the URL list (every current path) into the completion log and check each against the
   preview build.
 - Content freeze: from this phase to Phase 5, a page edit goes into both copies, or waits.
 
 **Acceptance criteria:** `npm run build` in `astro/` succeeds with no broken-link or frontmatter
-error; every path in the URL list returns its page in `npm run preview`; search finds a phrase from
+error; every path in the URL list returns its page in `npm run preview`, and every internal link on
+a rendered page opens its target; search finds a phrase from
 each section; spot screenshots of one page per section beside the live site.
 
 **Completion log** — _status: 🔒 blocked (was ⬜ not started)_
 
 ## Phase 3 — Dependencies
+
+**Provisional:** written from Phase 0's expected outcomes and D1's recommended layout (`astro/`).
 
 **Goal:** Every dependency the new site uses at its current release, and nothing left that only
 Nextra needed.
@@ -130,6 +147,8 @@ vulnerabilities; the build and the Phase 2 URL list still pass.
 
 ## Phase 4 — Docs
 
+**Provisional:** written from Phase 0's expected outcomes and D1's recommended layout (`astro/`).
+
 **Goal:** Every doc describes the Astro site.
 
 **Build:**
@@ -150,6 +169,8 @@ as history; the rewritten pages build and render; the drafts are ready to drop i
 
 ## Phase 5 — Cut-over
 
+**Provisional:** written from Phase 0's expected outcomes and D1's recommended layout (`astro/`).
+
 **Goal:** The Astro site is the deployed site, and the Nextra one is gone.
 
 **Build:**
@@ -157,16 +178,21 @@ as history; the rewritten pages build and render; the drafts are ready to drop i
 - Move `astro/` to the repo root, replacing the Nextra files and packages Phase 3 listed; put in the
   Phase 4 README, `AGENTS.md` sections and `.gitignore`. Remove `build-search-index.sh`, the
   `postbuild` script and the `zod` override.
-- Check the result as D5 settles (a Vercel preview deployment of the branch, or a local build),
-  including the URL list, search, the encrypted images and Analytics.
-- ⛔ Operator gate: the owner switches the Vercel project's framework preset (Next.js → Astro) and
-  any build settings, and approves the merge to `main`, which deploys.
-- **Rollback:** revert the cut-over merge on `main` and restore the Vercel preset; Vercel redeploys
-  the Nextra site.
+- Commit a `vercel.json` with `"framework": "astro"` (and any build settings G6 found), so the
+  branch builds as Astro whatever the project preset says.
+- Check the result as D5 settles: a local build and preview, and, if D5 says so, a Vercel preview
+  deployment of the branch (its one push approved by the owner), covering the URL list, internal
+  links, search, the encrypted images and Analytics. The phase hands back on that evidence.
+- ⛔ Operator gate, after the hand-back: the owner (or a Director under the approval) merges into
+  `main`, and the owner pushes `main`, which deploys; the owner switches the project's preset in
+  Vercel's dashboard if `vercel.json` doesn't settle it. Then the URL list, search, images and
+  Analytics are checked on the live site, and the result is added to this phase's completion log.
+- **Rollback:** revert the cut-over merge on `main` and push the revert (and restore the Vercel
+  preset if it changed); Vercel redeploys the Nextra site.
 
-**Acceptance criteria:** the live site serves every path in the URL list, search works, the
-encrypted images load, Analytics records a page view; the repo has no Next or Nextra file or
-package; `npm audit` clean.
+**Acceptance criteria:** the hand-back's evidence covers every path in the URL list, internal links,
+search, the encrypted images and Analytics; the branch has no Next or Nextra file or package;
+`npm audit` clean. After the owner's push, the live site passes the same checks.
 
 **Completion log** — _status: 🔒 blocked (was ⬜ not started)_
 

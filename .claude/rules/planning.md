@@ -66,7 +66,9 @@ Once, at the plan's end:
 ```
 
 - A new plan ends with a `## Decisions` section, never an "Open questions" list.
-- **Before a plan names a command, run it once,** in the state the phase will be in at that step.
+- **Before a plan names a command that exists now, run it once.** A command for a state that
+  doesn't exist yet (a new framework's build) is checked by the Phase 0 spike, or at the start of
+  the phase that first runs it.
 
 ### Premise spikes
 

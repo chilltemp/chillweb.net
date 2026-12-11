@@ -7,7 +7,8 @@ The core rules for every agent in this repo. They override generic defaults.
 - `chillweb.net` is the owner's public how-to and notes site: homelab services, Homepage widgets, Mac
   tips, this site's own build. Everything in this repo is public.
 - It is a [Nextra](https://nextra.site) 4 docs site (`nextra-theme-docs`) on Next.js 16 and React 19.
-  The pages are MDX under [src/content/](src/content/), one folder per topic with an `index.mdx`;
+  The pages are MDX under [src/content/](src/content/), one folder per topic (most with an
+  `index.mdx`);
   `src/app/[[...mdxPath]]/page.tsx` renders them, and [src/app/layout.tsx](src/app/layout.tsx) holds
   the navbar, footer, favicons and Vercel Analytics.
 - **Encrypted files:** licensed images and other files that may be served but not redistributed live
@@ -57,10 +58,8 @@ npm run encrypt    # encrypt new files in public/enc
   their rules are in [.claude/rules/planning.md](.claude/rules/planning.md).
 - <a id="commit-to-main"></a>**Commit on `main`**, only when the owner asks; pushing needs its own
   ask. Every commit message made for an Atrium card names it (`ATR-<n>`).
-  - Exception, Director runs: a Director's worker commits on its own `<id>-p<N>` worktree branch
-    (`<id>-fix` for an approved bug, with `<id>-record` for a non-fixed run's record) and never
-    merges; the Director merges it into `main` after `phase check`, under the owner's approval
-    ([Director runs](.claude/rules/tracker-verbs.md#plans)).
+  - Exception: a Director's worker commits on its own worktree branch, as
+    [Director runs](.claude/rules/tracker-verbs.md#plans) says.
 - ⛔ **Wrong session:** an id with another repo's prefix, or one not in this repo's queue, means the
   wrong session. Stop and say so; never look for a near match.
   - Opening a doc with `open-ticket` is not working it: `open <id>` runs that skill for any tracked

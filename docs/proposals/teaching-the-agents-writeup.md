@@ -20,8 +20,8 @@ and what its rules, tests and plans had to become. The talk exists only as a sli
 evidence; the site has no write-up of it.
 
 ⚠️ **The source is not in git.** It is in `presentations/2026-12-10-teaching-the-agents/`, an
-**uncommitted, untracked folder in the main checkout** (`~/github/chillweb.net`). It is not on any
-branch, so a worktree or a fresh clone doesn't have it: read it from the main checkout's path. It
+**uncommitted, untracked folder in the main checkout** (the first path `git worktree list`
+prints). It is not on any branch, so a worktree or a fresh clone doesn't have it: read it there. It
 holds:
 
 - `README.md`: what the folder is, how the deck was presented, how to reproduce the numbers.
