@@ -14,7 +14,7 @@ repo's prefix, or one not in this table, means the wrong session: stop and say s
 near match.
 **Notes:** blockers · the next/remaining phase · open questions — ⛔ **100 characters max**, counted
 on the raw markdown. A fact that does not fit was never queue content: it lives in the linked doc.
-**Next free id: CW-3.** ⛔ Ids are never reused, including the ones whose rows have been
+**Next free id: CW-4.** ⛔ Ids are never reused, including the ones whose rows have been
 archived out of this table.
 
 ⛔ **The table is unaligned on purpose:** one space around each cell and no padding, so a one-row edit
@@ -26,5 +26,6 @@ is a one-line diff. Never align it, and never remove the comment above it. Run `
 <!-- prettier-ignore -->
 | # | Item | Sprint | Status | Notes |
 | --- | --- | --- | --- | --- |
-| CW-1 | [`plans/astro-starlight-migration-plan`](../plans/astro-starlight-migration-plan.md) |  | 🟡 partial | Next: Phase 3. Open: D6 |
+| CW-1 | [`plans/astro-starlight-migration-plan`](../plans/astro-starlight-migration-plan.md) |  | 🟡 partial | Next: Phase 2. Open: D7 |
 | CW-2 | [`proposals/teaching-the-agents-writeup`](teaching-the-agents-writeup.md) |  | ⬜ not started | Blocked: CW-1, the move to Astro + Starlight |
+| CW-3 | [`proposals/starlight-theming`](starlight-theming.md) |  | ⬜ not started | Blocked: CW-1, the move to Astro + Starlight |
