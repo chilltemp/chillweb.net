@@ -2,7 +2,7 @@
   "ids": {
     "prefix": "CW",
     "legacyPrefixes": [],
-    "idNextSince": null
+    "idNextSince": "2026-12-10"
   },
   "integrationBranch": "main",
   "queue": {
@@ -27,6 +27,10 @@
     "phase": "soft"
   },
   "adopted": {
-    "core": 2
+    "core": 2,
+    "ticket": 4
+  },
+  "tickets": {
+    "format": "frontmatter"
   }
 }
