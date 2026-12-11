@@ -18,6 +18,7 @@ archived or re-scoped. The Bugs and Tech Debt sections are generated from ticket
 ## Proposals
 
 - [astro-starlight-migration](proposals/astro-starlight-migration.md) · Proposal (planned) — **CW-1.** Read before changing the site's framework, its dependencies or the docs that describe the build
+- [teaching-the-agents-writeup](proposals/teaching-the-agents-writeup.md) · Proposal — **CW-2.** Read before turning the 2026-12-10 talk into a site page, or touching the presentations/ folder
 
 ## Bugs
 
