@@ -32,6 +32,13 @@
           "~/.agents/skills/queue/scripts/queue.sh",
           "check"
         ]
+      },
+      {
+        "name": "index",
+        "run": [
+          "~/.agents/skills/index/scripts/index.sh",
+          "check"
+        ]
       }
     ]
   },
@@ -44,7 +51,8 @@
     "queue": 7,
     "delegate": 3,
     "provider": 3,
-    "frontmatter": 2
+    "frontmatter": 2,
+    "index": 2
   },
   "tickets": {
     "format": "frontmatter"

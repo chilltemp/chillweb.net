@@ -103,6 +103,12 @@ operator" is the site's owner.
 - **Ticket fields** are frontmatter: `id`, `type`, `status`, the tag fields, `atr` and
   `description` (the index entry's text). The prose never repeats them. A ruling changes them
   through `ticket rule`; a fix sets `status: fixed` and adds its card to `atr`.
+- **The docs index** is bullets: `- <link> · <status> — <description>`, the description about 200
+  characters at most, written as when to read the doc. The Bugs and Tech Debt sections are
+  generated from ticket frontmatter (`index generate`, the `index` skill): ⛔ never edit them by
+  hand. Archived entries go to its `## Archive` section (`archive.index` is unset).
+- **After a docs change:** `index check`. After a ticket's frontmatter is edited by hand (a
+  plan's last phase closing its planned ticket), `index generate`.
 - **Tags:** this repo has no Tags vocabulary yet (`tags` is unset in `docs/tracker.json`). ⛔ Ask
   the operator before adding one; each value is then recorded with
   `tracker tag add <field|tag> <value> "<description>" --approved "<their words>"`.
