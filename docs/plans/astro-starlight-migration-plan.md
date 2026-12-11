@@ -1,6 +1,6 @@
 # Plan: Move the site from Nextra to Astro + Starlight (CW-1)
 
-**Status:** Phase 0 ⬜ · Phase 1 🔒 · Phase 2 🔒 · Phase 3 🔒 · Phase 4 🔒 · Phase 5 🔒
+**Status:** Phase 0 ⬜ · Phase 1 ⬜ · Phase 2 ⬜ · Phase 3 ⬜ · Phase 4 ⬜ · Phase 5 ⬜
 
 Requirements: [the CW-1 proposal](../proposals/astro-starlight-migration.md). Rebuild the site on
 Astro + Starlight with every page, image and URL kept, bring every dependency current (the held
@@ -93,7 +93,7 @@ content moves.
 site with logo, favicons and search box; the root `npm run build` and `npm run lint` still pass
 unchanged; `git status` shows no decrypted file.
 
-**Completion log** — _status: 🔒 blocked (was ⬜ not started)_
+**Completion log** — _status: ⬜ not started_
 
 ## Phase 2 — Content move
 
@@ -119,7 +119,7 @@ error; every path in the URL list returns its page in `npm run preview`, and eve
 a rendered page opens its target; search finds a phrase from
 each section; spot screenshots of one page per section beside the live site.
 
-**Completion log** — _status: 🔒 blocked (was ⬜ not started)_
+**Completion log** — _status: ⬜ not started_
 
 ## Phase 3 — Dependencies
 
@@ -143,7 +143,7 @@ Nextra needed.
 **Acceptance criteria:** `npm outdated` in `astro/` lists nothing; `npm audit` reports 0
 vulnerabilities; the build and the Phase 2 URL list still pass.
 
-**Completion log** — _status: 🔒 blocked (was ⬜ not started)_
+**Completion log** — _status: ⬜ not started_
 
 ## Phase 4 — Docs
 
@@ -165,7 +165,7 @@ vulnerabilities; the build and the Phase 2 URL list still pass.
 **Acceptance criteria:** no doc in `astro/` names Next.js, Nextra or `build-search-index.sh` except
 as history; the rewritten pages build and render; the drafts are ready to drop in at Phase 5.
 
-**Completion log** — _status: 🔒 blocked (was ⬜ not started)_
+**Completion log** — _status: ⬜ not started_
 
 ## Phase 5 — Cut-over
 
@@ -194,7 +194,7 @@ as history; the rewritten pages build and render; the drafts are ready to drop i
 search, the encrypted images and Analytics; the branch has no Next or Nextra file or package;
 `npm audit` clean. After the owner's push, the live site passes the same checks.
 
-**Completion log** — _status: 🔒 blocked (was ⬜ not started)_
+**Completion log** — _status: ⬜ not started_
 
 ## Decisions
 
@@ -202,21 +202,26 @@ search, the encrypted images and Analytics; the branch has no Next or Nextra fil
      and ruled with `decision rule` (the `decision` skill). -->
 
 ### D1: Where is the Astro site built until cut-over: in an astro/ folder beside Nextra, or in place on one long-lived branch?
-**Status:** ❓ open · for phases 1, 2, 3 and 4
+**Status:** ✅ overturned · for phases 1, 2, 3 and 4
 **Options:** A: astro/ folder on main, each phase merges, Nextra keeps deploying · B: replace in place on one branch that merges only at cut-over **Recommend:** A, because main deploys on every push: A lets each phase merge and be checked on its own while the live site stays on Nextra; B leaves five phases of work unmerged on one branch
+**Ruling** (operator, relayed by the Director, 2026-12-10): "1. B" → one long-lived branch (cw-1-astro) replaces Nextra in place and merges into main only at the cut-over; Phases 1–5 rewritten for it
 
 ### D2: Do all current URLs stay exactly as they are?
-**Status:** ❓ open · for phase 2
+**Status:** ✅ confirmed · for phase 2
 **Options:** A: keep every path (same folders and file names) · B: let paths change where Starlight's defaults differ, with redirects **Recommend:** A, because links and bookmarks to the notes keep working with no redirect list to maintain
+**Ruling** (operator, relayed by the Director, 2026-12-10): "2. A, unless it becomes complicated, then discuss" → every current path stays; if keeping a path gets complicated, the phase stops and asks the owner (decision add, paused) rather than adding redirects on its own
 
 ### D3: The site's own build notes live under /nextjs/ (titled NEXT.js): keep that section, or move it?
-**Status:** ❓ open · for phase 4
+**Status:** ✅ confirmed · for phase 4
 **Options:** A: keep /nextjs/ and retitle the pages · B: move to a neutral /site/ section (This site) with redirects from /nextjs/* · C: drop the Next-specific pages, keep only the encrypted-files how-to **Recommend:** B, because after the move a NEXT.js section would describe the wrong framework, and redirects keep the old links working
+**Ruling** (operator, relayed by the Director, 2026-12-10): "3 A" → the letters differ: the Director offered the owner 'A: move them to a section like "This site", with redirects from the old /nextjs/ URLs', which is this entry's option B (its recommendation), so this confirms B. The /nextjs/ pages (index.mdx, favicon.mdx, encrypted_git_files.mdx) move to the new section, and their redirects are the one exception to D2's keep-every-path rule
 
 ### D4: How should the new site look: Starlight's default theme with the current logo, favicons and dark code theme, or restyled to match the Nextra site?
-**Status:** ❓ open · for phase 1
+**Status:** ✅ confirmed · for phase 1
 **Options:** A: Starlight default plus logo, favicons, dark-plus-like code theme, footer without the Nextra credit · B: restyle to match the current look **Recommend:** A, because it is the least code to keep current, which is the point of the move; styling can be its own ticket later
+**Ruling** (operator, relayed by the Director, 2026-12-10): "4. start with the default dark theme and present that to me. We can restyle after if I want" → once the default dark theme is built, the phase stops at an operator gate for the owner to look at it in a local preview; restyling is a later ticket, only if the owner asks
 
 ### D5: How is the cut-over checked before it deploys, and who switches Vercel to Astro?
-**Status:** ❓ open · for phase 5
+**Status:** ✅ overturned · for phase 5
 **Options:** A: push the cut-over branch for a Vercel preview deployment, check it, then the owner switches the framework preset and merges · B: local build and preview only, then the owner switches the preset and merges **Recommend:** A, because a preview runs Vercel's own build, Analytics and paths before main changes; it needs one branch push, which the owner approves
+**Ruling** (operator, relayed by the Director, 2026-12-10): "5. B" → local build and preview only, no Vercel preview push; the owner switches the Vercel preset, merges and pushes, then checks the live site
