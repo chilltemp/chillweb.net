@@ -1,7 +1,8 @@
 ---
-title: Favorites Bar
+title: "Favorites / Bookmarks Bar"
+sidebar:
+  label: "Favorites Bar"
 ---
-# Favorites / Bookmarks Bar
 
 Add a bookmarks bar to the center'ish of the header.
 
@@ -9,7 +10,7 @@ Add a bookmarks bar to the center'ish of the header.
 
 ![homepage header sample](./img/homepage-header.png)
 
-```yaml filename="bookmarks.yaml"
+```yaml title="bookmarks.yaml"
 - Favorites:
     - Amazon:
         - href: https://www.amazon.com/
@@ -26,11 +27,11 @@ Add a bookmarks bar to the center'ish of the header.
 
 ## The Code
 
-> [!NOTE]
->
-> Needs `querySelectorContent()` from [common code](./common)
+:::note
+Needs `querySelectorContent()` from [common code](./common)
+:::
 
-```javascript filename="custom.js"
+```javascript title="custom.js"
 /************************************
  **         Style Favorites        **
  ************************************/
@@ -64,7 +65,7 @@ styleFavorites();
 
 
 
-```css filename="custom.css"
+```css title="custom.css"
 /* Formatting for the bookmarks-group 'Favorites' */
 .bookmark-favorites-wrapper {
     margin-top: 0;

@@ -1,7 +1,6 @@
 ---
-asIndexPage: true
+title: "ScanSnap s1500"
 ---
-# ScanSnap s1500
 
 ![scanner photo](./img/scanner.jpeg)
 (Yes, I could have cropped the photo, but... cat tax 😺)
@@ -50,7 +49,7 @@ git clone https://github.com/rocketraman/sane-scan-pdf.git
 
 ```
 
-```sh filename="/etc/scanbd/scanbd.conf"
+```sh title="/etc/scanbd/scanbd.conf"
 # edit the `scriptdir=` line
     scriptdir=/etc/scanbd/scripts
 
@@ -60,7 +59,7 @@ git clone https://github.com/rocketraman/sane-scan-pdf.git
 ```
 
 Create this file
-```sh filename="/etc/scanbd/scripts/scan.sh"
+```sh title="/etc/scanbd/scripts/scan.sh"
 #!/bin/sh
 now=`date +"%Y-%m-%d-%H%M"`
 /home/pi/sane-scan-pdf/scan -d -r 300 -v -m Lineart --skip-empty-pages -o /home/pi/scans/scan-$now.pdf
@@ -129,10 +128,10 @@ Install on-screen keyboard
 sudo apt install wvkbd
 ```
 
-> [!WARNING]
->
-> I could never get the on-screen keyboard to work in kiosk mode.  It only works in normal mode 😢.  
-> So I ended up using a bluetooth keyboard.
+:::caution
+I could never get the on-screen keyboard to work in kiosk mode.  It only works in normal mode 😢.  
+So I ended up using a bluetooth keyboard.
+:::
 
 
 ## Node Red
@@ -145,7 +144,7 @@ bash <(curl -sL https://github.com/node-red/linux-installers/releases/latest/dow
 ### Config
 1. `mkdir /home/pi/node-red-static/`
 2. Edit the `httpStatic` section of node-red settings
-```js filename="/home/pi/.node-red/settings.js"
+```js title="/home/pi/.node-red/settings.js"
     httpStatic: [
         {path: '/home/pi/node-red-static/',    root: "/static/"}, 
     ],
@@ -169,7 +168,7 @@ Customize the original trigger script and make a wrapper for the per-page script
 we can send notifications to nodered.  This provides onscreen feedback.
 
 ### Custom trigger script
-```sh filename="/etc/scanbd/scripts/scan.s"
+```sh title="/etc/scanbd/scripts/scan.s"
 #!/bin/sh
 
 # trigger node-red scan
@@ -182,7 +181,7 @@ wget -qO- --post-data "status=" http://scanner.local:1880/scan-status
 ```
 
 ### Custom per page script
-```sh filename="/home/pi/scan-per-page-helper"
+```sh title="/home/pi/scan-per-page-helper"
 #!/bin/bash
 echo scan-per-page-helper: $1
 
@@ -201,14 +200,14 @@ exit $status
 mkdir -p /home/pi/.local/share/sane-scan-pdf/
 nano /home/pi/.local/share/sane-scan-pdf/defaults
 ```
-```sh filename="/home/pi/.local/share/sane-scan-pdf/defaults"
+```sh title="/home/pi/.local/share/sane-scan-pdf/defaults"
 SCRIPT=/home/pi/scan-per-page-helper
 ```
 
 ### Initial config file
 ~~You need to prepopulate the config file so node-red can read items~~ \
 FIXED: This shouldn't be needed any more.
-```json filename=" scan-config.json "
+```json title=" scan-config.json "
 {"dpi":600,"mode":"Lineart","duplex":false,"skipBlank":true,"whiteThreshold":99.6}
 ```
 

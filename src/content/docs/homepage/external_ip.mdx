@@ -1,4 +1,6 @@
-# External IP
+---
+title: "External IP"
+---
 
 Replaces `{MY_IP}` in a Greeting Widget with your public IP address.
 
@@ -6,7 +8,7 @@ Replaces `{MY_IP}` in a Greeting Widget with your public IP address.
 
 ![homepage sanitize sample](./img/ip.png)
 
-```yaml filename="widgets.yaml"
+```yaml title="widgets.yaml"
 - greeting:
     text_size: xs
     text: |-
@@ -16,11 +18,11 @@ Replaces `{MY_IP}` in a Greeting Widget with your public IP address.
 ```
 
 ## The Code
-> [!NOTE]
->
-> Needs `replaceAllText()` from [common code](./common)
+:::note
+Needs `replaceAllText()` from [common code](./common)
+:::
 
-```javascript filename="custom.js"
+```javascript title="custom.js"
  /************************************
  **      External IP Address       **
  ************************************/
