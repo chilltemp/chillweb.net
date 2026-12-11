@@ -8,7 +8,7 @@ approved:
 
 # Plan: Move the site from Nextra to Astro + Starlight (CW-1)
 
-**Status:** Phase 0 ✅ · Phase 1 ⬜ · Phase 2 ⬜ · Phase 3 ⬜ · Phase 4 ⬜ · Phase 5 ⬜ · Phase 6 ⬜
+**Status:** Phase 0 ✅ · Phase 1 🟡 · Phase 2 ⬜ · Phase 3 ⬜ · Phase 4 ⬜ · Phase 5 ⬜ · Phase 6 ⬜
 
 Requirements: [the CW-1 proposal](../proposals/astro-starlight-migration.md). Rebuild the site on
 Astro + Starlight with every page, image and URL kept, bring every dependency current (the held
@@ -284,7 +284,7 @@ box and the sample page in the default dark theme; the tree has no Next or Nextr
 the first bullet lists; `git status` shows no decrypted file; the D4 entry is open on Phase 2 with
 the screenshots in the hand-back.
 
-**Completion log** — _status: ⬜ not started_
+**Completion log** — _status: 🟡 in progress_
 
 ## Phase 2 — Content move
 
