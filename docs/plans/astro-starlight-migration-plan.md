@@ -1,3 +1,11 @@
+---
+id: CW-1
+approved:
+  date: 2026-12-10
+  via: "phase 0 yes"
+  phases: "0"
+---
+
 # Plan: Move the site from Nextra to Astro + Starlight (CW-1)
 
 **Status:** Phase 0 ⬜ · Phase 1 ⬜ · Phase 2 ⬜ · Phase 3 ⬜ · Phase 4 ⬜ · Phase 5 ⬜
