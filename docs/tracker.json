@@ -43,7 +43,8 @@
     "decision": 4,
     "queue": 7,
     "delegate": 3,
-    "provider": 3
+    "provider": 3,
+    "frontmatter": 2
   },
   "tickets": {
     "format": "frontmatter"

@@ -100,6 +100,9 @@ operator" is the site's owner.
   provisional decisions are ruled. A plan row's planned ticket archives with its plan, once it
   is closed. `--closed` leaves a row whose Item is under `history` or `archive.keep`, with the
   reason. Then fix by hand each path its notes list as text: only links are repointed.
+- **Ticket fields** are frontmatter: `id`, `type`, `status`, the tag fields, `atr` and
+  `description` (the index entry's text). The prose never repeats them. A ruling changes them
+  through `ticket rule`; a fix sets `status: fixed` and adds its card to `atr`.
 - **Tags:** this repo has no Tags vocabulary yet (`tags` is unset in `docs/tracker.json`). ⛔ Ask
   the operator before adding one; each value is then recorded with
   `tracker tag add <field|tag> <value> "<description>" --approved "<their words>"`.
