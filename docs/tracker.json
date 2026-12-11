@@ -30,7 +30,8 @@
     "core": 2,
     "ticket": 4,
     "rule-archive": 5,
-    "plan-check": 4
+    "plan-check": 4,
+    "decision": 4
   },
   "tickets": {
     "format": "frontmatter"

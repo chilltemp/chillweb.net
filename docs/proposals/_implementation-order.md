@@ -5,7 +5,7 @@ I do next_ and nothing else — ⛔ **it carries no history.** Every session log
 and correction lives in the linked doc. The rules for editing this table are in this repo's planning
 rules (§The Implementation Queue). ⚠️ **A status request is a read, not an audit.**
 
-**Status:** ⬜ not started · 🟡 partial · ✅ complete · ⛔ abandoned · ✋ on hold (⛔ only the operator
+**Status:** ⬜ not started · 🟡 partial · ✅ complete · 🤞 provisionally done · ⛔ abandoned · ✋ on hold (⛔ only the operator
 holds or lifts a row: `queue hold`, `queue lift`)
 **Sprint:** `current` · `next` · `future`, or blank (filed, not yet placed) — ⛔ **only the operator
 changes a sprint value**, blank included.
@@ -26,4 +26,4 @@ is a one-line diff. Never align it, and never remove the comment above it. Run `
 <!-- prettier-ignore -->
 | # | Item | Sprint | Status | Notes |
 | --- | --- | --- | --- | --- |
-| CW-1 | [`plans/astro-starlight-migration-plan`](../plans/astro-starlight-migration-plan.md) |  | ⬜ not started |  |
+| CW-1 | [`plans/astro-starlight-migration-plan`](../plans/astro-starlight-migration-plan.md) |  | ⬜ not started | Open: D1, D2, D3, D4, D5 |

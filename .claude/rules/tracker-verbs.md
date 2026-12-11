@@ -28,6 +28,9 @@ operator" is the site's owner.
   `plan approve <id> --via "<their words>" --phases <list|all>`; ⛔ never approve on your own
   judgment, and never ask the operator to say "I approve". An approval also covers merging each
   approved phase's finished work into the integration branch.
+- **Decisions:** every question the operator owes on a plan is a `## Decisions` entry, made
+  and ruled with the `decision` skill, which also says when to continue on a guess and when to
+  pause. ⛔ Only the operator rules.
 
 <a id="tickets"></a>
 
