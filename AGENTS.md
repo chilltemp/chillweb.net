@@ -19,7 +19,7 @@ The core rules for every agent in this repo. They override generic defaults.
   index to the gitignored `public/_pagefind/`.
 - **Deploy:** Vercel builds and deploys every push to `main`. There is no other pipeline.
 - **Pinned for Nextra:** `package.json` overrides `zod` to 4.3.6, because later zod rejects
-  `nextra-theme-docs` 4.6.1's Layout props.
+  `nextra-theme-docs` 4.6.1's Layout props. The move off Nextra is planned as `CW-1`.
 
 ## Commands
 

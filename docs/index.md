@@ -10,7 +10,11 @@ Update it whenever a doc is added, moved, archived or re-scoped.
 
 ## Plans
 
+- [astro-starlight-migration-plan](plans/astro-starlight-migration-plan.md) · Active — **CW-1.** The phased move from Nextra to Astro + Starlight. Read before working a phase of it, or before changing the build, the dependencies or the deploy.
+
 ## Proposals
+
+- [astro-starlight-migration](proposals/astro-starlight-migration.md) — **CW-1.** Read before changing the site's framework, its dependencies or the docs that describe the build
 
 ## Bugs
 
