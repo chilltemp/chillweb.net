@@ -1,14 +1,15 @@
 ---
-title: Using Markdown
+title: "Markdown in Homepage"
+sidebar:
+  label: "Using Markdown"
 ---
-# Markdown in Homepage
 
 This adds markdown support for Service Descriptions and Greeting Widgets. You can add other sections by editing the parameters sent to `applyMarkdown()` in the MAIN section.
 
 ## Sample 
 ![homepage markdown sample](./img/homepage-markdown.png)
 
-```yaml filename="services.yaml"
+```yaml title="services.yaml"
     - Syncthing:
         href: https://syncthing.hairball.******.net
         icon: https://cdn.jsdelivr.net/gh/selfhst/icons/svg/syncthing.svg
@@ -41,11 +42,11 @@ This adds markdown support for Service Descriptions and Greeting Widgets. You ca
 ```
 ## The Code
 
-> [!NOTE]
->
-> Needs `runNowAndTabClick()` from [common code](./common)
+:::note
+Needs `runNowAndTabClick()` from [common code](./common)
+:::
 
-```javascript filename="custom.js"
+```javascript title="custom.js"
 /************************************
  **            Markdown            **
  ************************************/
@@ -123,7 +124,7 @@ runNowAndTabClick(function () {
 
 
 
-```css filename="custom.css"
+```css title="custom.css"
 /* Formatting for markdown blocks, since default element formatting has been removed. */
 .markdown-wrapper {
   /* white-space: pre-wrap; */

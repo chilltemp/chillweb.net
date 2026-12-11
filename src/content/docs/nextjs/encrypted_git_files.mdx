@@ -1,4 +1,6 @@
-# Encrypted files in git
+---
+title: "Encrypted files in git"
+---
 
 I needed a way to secure files in git, while making them available for the build.  This technique is intended to secure secrets such as certificates and other files that don't fit in environment variables.
 
@@ -6,7 +8,7 @@ I'm currently only using this for images that will be on my public site.  Strang
 
 ## Usage
 
-```json filename="package.json"
+```json title="package.json"
   "scripts": {
     "postinstall": "sh decrypt-files.sh ./public/enc",
     "encrypt": "sh encrypt-files.sh ./public/enc",
@@ -14,7 +16,7 @@ I'm currently only using this for images that will be on my public site.  Strang
 ```
 
 ## The Code
-```sh filename="encrypt-files.sh" 
+```sh title="encrypt-files.sh" 
 #! /bin/sh
 
 if [[ -z "$1" ]]; then
@@ -51,7 +53,7 @@ for FILE in $FILE_PATH/*; do
 done
 ```
 
-```sh filename="decrypt-files.sh"
+```sh title="decrypt-files.sh"
 #! /bin/sh
 
 if [[ -z "$1" ]]; then

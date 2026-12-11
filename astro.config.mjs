@@ -36,6 +36,11 @@ export default defineConfig({
       sidebar: [
         { label: 'home', slug: '' },
         { label: 'Homepage', items: [{ autogenerate: { directory: 'homepage' } }] },
+        { label: 'Mac', items: [{ autogenerate: { directory: 'mac' } }] },
+        { label: 'NEXT.js', items: [{ autogenerate: { directory: 'nextjs' } }] },
+        // scanner sits between NEXT.js and Uptime Kuma, as on the Nextra site (alphabetical by folder).
+        { slug: 'scanner' },
+        { label: 'Uptime Kuma', items: [{ autogenerate: { directory: 'uptime_kuma' } }] },
       ],
     }),
   ],

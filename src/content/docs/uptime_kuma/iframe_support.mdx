@@ -1,8 +1,9 @@
 ---
-title: iFrame Support
-tags: uptime-kuma nginx
+title: "Status in an iFrame"
+sidebar:
+  label: "iFrame Support"
 ---
-# Status in an iFrame
+
 Uptime Kuma doesn't want to run in an iFrame.  But many people want Status Pages embedded else ware.
 
 ## Disable iFrame Blocking
@@ -10,9 +11,9 @@ Add this environment variable
 ```dotenv
 UPTIME_KUMA_DISABLE_FRAME_SAMEORIGIN = true
 ```
-> [!CAUTION]
->
-> By default, Uptime Kuma is not allowed in iframe if the domain name is not the same as the parent. It protects your Uptime Kuma to be a phishing website. If you don't need this protection, you can set it to true. [uptime-kuma config](https://github.com/louislam/uptime-kuma/wiki/Environment-Variables#server-environment-variables)
+:::danger
+By default, Uptime Kuma is not allowed in iframe if the domain name is not the same as the parent. It protects your Uptime Kuma to be a phishing website. If you don't need this protection, you can set it to true. [uptime-kuma config](https://github.com/louislam/uptime-kuma/wiki/Environment-Variables#server-environment-variables)
+:::
 
 ## iFrame specific css
 Uptime Kuma supports custom css but not custom javascript on Status Pages.  Since I'm already using nginx to serve all my internal services via https.  I can also ise Nginx to do simple string replacement of the content it proxies.  
@@ -33,7 +34,7 @@ sub_filter_once on;
 ### kuma config
 The code below reduces whitespace and hides management buttons, titles, etc.  So that just the monitors are shown.
 
-```css filename="Status page Custom CSS"
+```css title="Status page Custom CSS"
 
 body.in-iframe {
 

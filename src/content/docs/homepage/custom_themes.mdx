@@ -1,7 +1,8 @@
 ---
-sidebarTitle: Custom Themes
+title: "Custom Theme Switcher"
+sidebar:
+  label: "Custom Themes"
 ---
-# Custom Theme Switcher
 
 Allows you to create your own set of css based themes.
 
@@ -10,7 +11,7 @@ Allows you to create your own set of css based themes.
 | ![homepage sanitize sample](./img/theme-dropdown1.png) | ![homepage sanitize sample](./img/theme-dropdown2.png) |
 |:--:|:--:| 
 
-```javascript filename="custom.js"
+```javascript title="custom.js"
 #page_wrapper.xtheme-winter-trees {
     --cch-background-image: url('https://images.unsplash.com/photo-1517582082532-16a092d47074?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');
     --cch-card-border-color: rgb(52 194 48 / 35%);   
@@ -43,7 +44,7 @@ Allows you to create your own set of css based themes.
 }
 ```
 
-```javascript filename="custom.js"
+```javascript title="custom.js"
 initCustomThemes([
   {label: 'Halloween',    className: 'xtheme-halloween',    theme: 'dark',  color: 'slate'},
   {label: 'Winter Trees', className: 'xtheme-winter-trees', theme: 'dark',  color: 'slate'},
@@ -53,7 +54,7 @@ initCustomThemes([
 
 ## The Code
 
-```javascript filename="custom.js"
+```javascript title="custom.js"
 /************************************
  **         Custom Theming         **
  ************************************/
