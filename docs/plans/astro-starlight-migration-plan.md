@@ -358,13 +358,17 @@ list still pass.
   `nextjs/encrypted_git_files.mdx`) to a "This site" section at `/site/`, rewritten for the Astro
   setup, with a redirect from each old `/nextjs/…` path to its new one, served as G8 found: an Astro
   `redirects` entry each (a meta-refresh page, for `npm run preview`), and the matching
-  `vercel.json` `redirects` (308s on Vercel), which Phase 5's `vercel.json` carries. These
+  `vercel.json` `redirects` (308s on Vercel), which Phase 5's `vercel.json` carries. In
+  `astro.config.mjs`, the hand-written sidebar's NEXT.js group (G3) becomes
+  `{ label: 'This site', items: [{ autogenerate: { directory: 'site' } }] }`: Starlight's
+  autogenerate reads only the directory named, so the old entry would leave the group empty. These
   are the only redirects (D2). Update the URL list in Phase 2's log: the three old paths now
   redirect.
 
 **Acceptance criteria:** no doc or page names Next.js, Nextra or `build-search-index.sh` except as
 history; the rewritten pages build and render; each old `/nextjs/…` path redirects to its new page
-in `npm run preview`; `index check` passes.
+in `npm run preview`; the sidebar's "This site" group lists the three pages and each link opens
+its page, with no NEXT.js group left; `index check` passes.
 
 **Completion log** — _status: ⬜ not started_
 
