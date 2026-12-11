@@ -38,14 +38,14 @@ operator" is the site's owner.
   and runs `phase merged`. A failed post-merge check → the Director re-runs it once; failing
   again, it reverts the merge and takes it to the operator. A merge conflict goes back to the
   worker. ⛔ A paused phase never merges. This is the Director exception to
-  [Commit on `main`](../../AGENTS.md#commit-to-main).
+  [Commit on `dev`](../../AGENTS.md#commit-to-main).
 - **The tracker provider:** Atrium reads and writes this tracker through `tracker.sh`'s
   provider verbs (the `tracker` skill). Its records follow the same rules as the verbs they
   wrap: only the operator rules or approves, and the agent records the operator's own words.
 - **Working a bug:** an open bug can be fixed with no plan, as one bug run, once the operator
   queues it ("queue up <id>"): record that with `plan approve <id> --via "<their words>"` and no
   `--phases`. The approval is on the ticket, and covers one run and merging its hand-back into
-  `main`: the whole `<id>-fix` when the run ends `fixed` or changed no code, else only its record
+  the integration branch (`dev`): the whole `<id>-fix` when the run ends `fixed` or changed no code, else only its record
   (the ticket, the queue, the index and the ticket files it filed or touched, on `<id>-record`,
   built by `ticket record`); its code and tests stay on the kept `<id>-fix` for the next run. A
   Director launches it with `delegate-phase <id>` on `<id>-fix`. The run reproduces the bug in a

@@ -8,11 +8,14 @@ approved:
 
 # Plan: Move the site from Nextra to Astro + Starlight (CW-1)
 
-**Status:** Phase 0 ✅ · Phase 1 ✅ · Phase 2 🔒 · Phase 3 ⬜ · Phase 4 ⬜ · Phase 5 ⬜ · Phase 6 ⬜
+**Status:** Phase 0 ✅ · Phase 1 ✅ · Phase 2 ⬜ · Phase 3 🔒 · Phase 4 ⬜ · Phase 5 ⬜
 
 Requirements: [the CW-1 proposal](../proposals/astro-starlight-migration.md). Rebuild the site on
 Astro + Starlight with every page, image and URL kept, bring every dependency current (the held
 majors included, the `zod` pin and `build-search-index.sh` gone), and update all documentation.
+CW-1 ends when the converted site is complete and checked locally on `dev`; releasing it to
+production is the periodic `dev` → `main` pull request
+([Branches and releases](../../AGENTS.md#branches-and-releases)), not part of this plan.
 
 ## How to work this plan
 
@@ -20,28 +23,13 @@ majors included, the `zod` pin and `build-search-index.sh` gone), and update all
   [planning rules](../../.claude/rules/planning.md) and every earlier phase's completion log first:
   the plan is the intent, the logs are the reality. Set the phase 🟡 in the status line and its
   completion log when you start.
-- **`main` deploys, so the new site is built on one long-lived branch (D1).** Phase 0 is a spike: it
-  changes no site file, and its log merges into `main` like any phase. Phases 1–5 replace Nextra in
-  place on the branch `cw-1-astro`, which merges into `main` only at the cut-over: Phase 6, the
-  owner's own step, after Phase 5's hand-back. Until then the Nextra site on `main` stays the
-  deployed one. ⛔ No push and no Vercel change from Phases 0–5; Phase 6 is the owner's.
-- **The branch is the integration branch for Phases 1–5.** It is set up once, before Phase 1
-  ([The `cw-1-astro` branch](#the-cw-1-astro-branch)): its own `docs/tracker.json` names
-  `"integrationBranch": "cw-1-astro"`, so the tracker verbs treat it as `main` for this work.
-  - A Director runs `delegate-phase CW-1 --repo <the cw-1-astro worktree>` from that worktree: the
-    worker gets its own `cw-1-p<N>` worktree off `cw-1-astro`, and resumes it if it is kept.
-  - The hand-back is checked there: `phase check CW-1 --phase <N> --card ATR-<n> --repo <the
-    worker's worktree>` compares the worker's branch with `cw-1-astro`. The Director merges it into
-    `cw-1-astro` (never into `main`) and runs `phase merged` from the `cw-1-astro` worktree.
-  - The next phase starts from `cw-1-astro` as the last phase left it, the same way. The
-    `cw-1-astro` worktree is kept until the cut-over has merged.
-  - On the branch, the plan and the queue row are the live copies: record approvals of Phases 1–5
-    (`plan approve`), rulings and new decisions there. `main`'s copy shows Phase 0's state until the
-    cut-over; `delegate-phase` from `main` refuses a phase finished or 🟡 on the branch.
-  - `main` may be merged into `cw-1-astro` at any time (`Merge main into cw-1-astro (ATR-<n>)`),
-    to bring in docs or tracker changes made there; site files resolve toward the branch.
-- **Content freeze:** from the branch's set-up to the cut-over, a page edit on `main` is redone on
-  the branch in the same session, or waits.
+- **Phases merge into `dev`, the integration branch** (the owner, 2026-12-10;
+  [Branches and releases](../../AGENTS.md#branches-and-releases)). A Director runs
+  `delegate-phase CW-1` from the main checkout on `dev`; the worker gets its own `cw-1-p<N>`
+  worktree off `dev`, and the Director checks the hand-back with `phase check`, merges it into
+  `dev` and runs `phase merged`. `main` keeps the Nextra site, and stays the deployed one, until a
+  release the owner calls. ⛔ No push and no Vercel change from any phase.
+- **Page edits go to `dev`**, not `main`, from now on: `dev` holds the converted site.
 - Close a phase with evidence (command output, a local build, screenshots), its completion log
   below, the status line and the queue row (Status and Notes only). Merging, pushing and removing a
   worktree or branch are not the worker's steps: the owner does them, or a Director after
@@ -76,8 +64,8 @@ Read the current docs and release notes, not model memory. Gates:
 - **G6 — Vercel.** A static Astro build deploys on Vercel with no adapter; Vercel Analytics 2 has an
   Astro integration (`@vercel/analytics/astro`) that works in Starlight's head or a component
   override; the Node version Vercel builds with meets Astro's minimum; and a committed `vercel.json`
-  with `"framework": "astro"` sets the build for a project whose preset is Next.js (D5: the owner
-  switches the preset at cut-over, and no preview deployment checks it first).
+  with `"framework": "astro"` sets the build for a project whose preset is Next.js (D5, and the
+  [Release notes for the owner](#release-notes-for-the-owner)).
 - **G7 — Encrypted files.** In place, Astro's `publicDir` is the same `public/`, so the `.enc`
   layout and the `/public/enc/*` ignore rule stay. Confirm that `decrypt-files.sh` (which decrypts
   each `.enc` beside itself and reads `.env.local` from the working directory) runs as the Astro
@@ -151,7 +139,7 @@ Node `>=22.23.4`; local Node is 24.20.0.
   Found 18 HTML files`; `dist/pagefind/pagefind-entry.json` lists 16 pages, and
   `/pagefind/pagefind.js` serves 200 in `astro preview`. `build-search-index.sh`, the `postbuild`
   script and the `pagefind` devDependency can go.
-- **G6 — Vercel: pass; two points only the cut-over proves (D5).** "You can deploy a static Astro
+- **G6 — Vercel: pass; two points only a live deploy proves (D5).** "You can deploy a static Astro
   app to Vercel with zero configuration"
   ([Vercel](https://vercel.com/docs/frameworks/frontend/astro),
   [Astro](https://docs.astro.build/en/guides/deploy/vercel/)). `vercel.json`'s `framework`
@@ -166,7 +154,8 @@ Node `>=22.23.4`; local Node is 24.20.0.
   rendering Starlight's default Head and then `<Analytics />`), the built `<head>` carries the
   `@vercel/analytics` 2.0.1 script. Unproven locally: Vercel's Astro page says static sites need
   the adapter for Web Analytics, while the quickstart says the component needs none; and whether
-  page views arrive. Phase 6 checks both, and the rollback covers them.
+  page views arrive. The first release checks both
+  ([Release notes for the owner](#release-notes-for-the-owner)), and its rollback covers them.
 - **G7 — Encrypted files: pass.** `public/` stays Astro's `publicDir`. With
   `"postinstall": "sh decrypt-files.sh ./public/enc"` in the Astro `package.json`, a bare
   `npm install` runs it and decrypts all 8 files beside their `.enc` (`npm install <pkg>` alone
@@ -186,8 +175,8 @@ Node `>=22.23.4`; local Node is 24.20.0.
   every bare path 200 (`/`, `/homepage`, `/homepage/common`, `/nextjs`); a trailing slash 404s in
   the preview. On Vercel, `"trailingSlash": false` 308s a trailing slash to the bare path
   ([vercel.json](https://vercel.com/docs/project-configuration/vercel-json#trailingslash)). The
-  docs don't say in so many words that Vercel serves `dist/foo/index.html` at `/foo`, so Phase 6
-  checks it. Relative links are left as written: `./common` resolves from the bare path. Relative
+  docs don't say in so many words that Vercel serves `dist/foo/index.html` at `/foo`, so the first
+  release checks it. Relative links are left as written: `./common` resolves from the bare path. Relative
   images (`./img/…`) go through Astro's image pipeline to `/_astro/<name>.<hash>.webp`; Nextra
   also served them hashed, so no image URL is a kept path. Redirects: Astro's `redirects` in a
   static build writes a meta-refresh page ("does not support status codes",
@@ -211,26 +200,9 @@ Node `>=22.23.4`; local Node is 24.20.0.
 - Phases 1–6 are confirmed, with the changes above written into them, and their provisional
   markers removed.
 
-<a id="the-cw-1-astro-branch"></a>
-
-## The `cw-1-astro` branch
-
-Not a phase: the set-up a Director (or the owner) does once, after Phase 0 has merged into `main`
-and the owner has approved Phase 1, and before `delegate-phase` launches it.
-
-1. From the main checkout on `main`: `atrium worktree create --branch cw-1-astro`.
-2. In that worktree, set `"integrationBranch": "cw-1-astro"` in `docs/tracker.json`, and record
-   the approvals of Phases 1–5 there as the owner gives them (`plan approve … --repo <worktree>`).
-   Commit, naming the Director's card.
-3. Check: `delegate-phase CW-1 --repo <worktree> --dry-run` offers Phase 1, its worker's worktree
-   based on `cw-1-astro`; `queue check` and `plan check CW-1` run clean there.
-
-It stays `cw-1-astro` through Phase 5's merge; Phase 6 sets it back to `main` before the cut-over
-merge.
-
 ## Phase 1 — Build: Starlight replaces Next in place
 
-**Goal:** On `cw-1-astro`, the repo root is a Starlight site that builds and previews locally with
+**Goal:** On the integration branch, the repo root is a Starlight site that builds and previews locally with
 the site's chrome in Starlight's default dark theme, before the content moves; then the owner looks
 at it (D4).
 
@@ -275,18 +247,18 @@ at it (D4).
   (Phase 0); say so in the question, and leave a forced-dark override to the owner's answer: `decision add CW-1 --phase 2 open "Is Starlight's default dark theme right to build on?"
   --options "A: build on it as is · B: restyle first (a new ticket)" --recommend "A, because …"`.
   That locks Phase 2 until the owner rules. Hand back with the screenshots and the command for a
-  local preview (`npm run preview` in the `cw-1-astro` worktree). A restyle is a later ticket, only
+  local preview (`npm run preview` on `dev`). A restyle is a later ticket, only
   if the owner asks for one.
 
 **Acceptance criteria:** `npm install` (decrypting `public/enc`), `npm run build` and
-`npm run preview` succeed at the root on the branch; the preview shows the logo, favicons, search
+`npm run preview` succeed at the root; the preview shows the logo, favicons, search
 box and the sample page in the default dark theme; the tree has no Next or Nextra file or package
 the first bullet lists; `git status` shows no decrypted file; the D4 entry is open on Phase 2 with
 the screenshots in the hand-back.
 
 **Completion log** — _status: ✅ done_
 
-Built 2026-12-10 (ATR-735) on `cw-1-p1`, off `cw-1-astro`. The repo root is a Starlight site with a
+Built 2026-12-10 (ATR-735) on `cw-1-p1`, off the integration branch of the time (now `dev`). The repo root is a Starlight site with a
 placeholder home page and one sample page; `src/content/<topic>/` is untouched for Phase 2.
 
 - **Added:** `astro` 7.5.0, `@astrojs/starlight` 0.43.2, `sharp` ^0.35.3 (0.35.6 installed),
@@ -371,7 +343,7 @@ path in the URL list returns its page in `npm run preview`, and every internal l
 page opens its target; search finds a phrase from each section; spot screenshots of one page per
 section beside the live site.
 
-**Completion log** — _status: 🔒 blocked (was ⬜ not started)_
+**Completion log** — _status: ⬜ not started_
 
 ## Phase 3 — Dependencies
 
@@ -396,7 +368,7 @@ section beside the live site.
 the owner has ruled on what remains; `npm run lint` (if kept) passes; the build and the Phase 2 URL
 list still pass.
 
-**Completion log** — _status: ⬜ not started_
+**Completion log** — _status: 🔒 blocked (was ⬜ not started)_
 
 ## Phase 4 — Docs
 
@@ -427,59 +399,49 @@ its page, with no NEXT.js group left; `index check` passes.
 
 **Completion log** — _status: ⬜ not started_
 
-## Phase 5 — Cut-over ready
+## Phase 5 — Release-ready on `dev`
 
-**Goal:** `cw-1-astro` is ready to become `main`: current with `main`, built as Astro on Vercel,
-and checked locally end to end (D5).
+**Goal:** `dev` holds the complete converted site, configured to build as Astro on Vercel and
+checked locally end to end, ready for the owner's next release.
 
 **Build:**
 
-- Merge `main` into `cw-1-astro` (`Merge main into cw-1-astro (ATR-<n>)`), so the cut-over merge
-  is clean; site files resolve toward the branch.
 - Commit a `vercel.json` with `"framework": "astro"`, `"buildCommand": "npm run build"`,
-  `"outputDirectory": "dist"`, `"trailingSlash": false` and Phase 4's `/nextjs/*` redirects, so the
-  branch builds as Astro whatever the project's preset and build overrides say (G6, G8).
-- ⛔ Leave `"integrationBranch": "cw-1-astro"` as it is: this phase's `phase check` and
-  `phase merged` run against `cw-1-astro`. Phase 6 sets it back.
+  `"outputDirectory": "dist"`, `"trailingSlash": false` and Phase 4's `/nextjs/*` redirects, so
+  `dev` builds as Astro whatever the project's preset and build overrides say (G6, G8). If D7 moved
+  it to an earlier phase, check it here and complete it.
 - Check the result locally (D5): from a clean install (`npm ci`, which decrypts `public/enc`),
   `npm run build` and `npm run preview`, covering every path in the URL list, internal links, the
   `/nextjs/*` redirects, search, the encrypted images and logo, and the Analytics script in the
-  page head. The phase hands back on that evidence, and the Director merges it into `cw-1-astro`.
+  page head.
+- Close CW-1: the proposal's frontmatter becomes `status: fixed`, then `index generate`; the status
+  line and the queue row go ✅. The phase hands back on that evidence, and the Director merges it
+  into `dev`.
 
 **Acceptance criteria:** the hand-back's evidence covers every path in the URL list, internal
-links, the redirects, search, the encrypted images and the Analytics script; the branch has no Next
-or Nextra file or package; `npm audit` clean, or as the owner ruled in Phase 3; `vercel.json` names
-the Astro framework.
+links, the redirects, search, the encrypted images and the Analytics script; `dev` has no Next or
+Nextra file or package; `npm audit` clean, or as the owner ruled in Phase 3; `vercel.json` names
+the Astro framework; the proposal is `status: fixed`.
 
 **Completion log** — _status: ⬜ not started_
 
-## Phase 6 — Go live (the owner)
+## Release notes for the owner
 
-**Goal:** The Astro site is the deployed site, and the Nextra one is gone.
+Not a phase: what the first release after CW-1 (the `dev` → `main` pull request, on the owner's
+word) must watch, because only a live deploy proves it.
 
-**Build:** ⛔ An operator gate (D5), never delegated: the owner works it, in their own session or
-with an agent at their side. It starts once Phase 5 has merged into `cw-1-astro`.
-
-- In the `cw-1-astro` worktree, set `"integrationBranch"` in `docs/tracker.json` back to `main`,
-  and commit.
-- The owner switches the project's framework preset to Astro in Vercel's dashboard, merges
-  `cw-1-astro` into `main` and pushes `main`, which deploys.
-- Check the live site: every path in the URL list (Vercel serving `dist/<path>/index.html` at the
-  bare path, and a trailing slash 308-redirecting to it: the docs don't say so outright, G8),
-  internal links, the `/nextjs/*` redirects (308s), search, the encrypted images and logo, and
-  Analytics receiving page views with no adapter (G6: Vercel's docs disagree on it). Record the result in
-  this phase's completion log.
-- Close: the proposal's frontmatter becomes `status: fixed`, then `index generate`; the status line
-  and the queue row go ✅; the `cw-1-astro` worktree and branch are removed.
-- **Rollback:** first set the Vercel preset (and any build setting changed) back to Next.js, then
-  revert the cut-over merge on `main` and push the revert, so Vercel builds the Nextra site with
-  Next's settings. If a deployment ran before the preset was restored, redeploy the revert in
-  Vercel once it is.
-
-**Acceptance criteria:** the live site passes Phase 5's checks, and Analytics records a visit;
-`main`'s `docs/tracker.json` names `main`; the proposal is `status: fixed`.
-
-**Completion log** — _status: ⬜ not started_
+- **Before:** the full LOCAL check on `dev`, as Phase 5 ran it. `vercel.json` sets the framework
+  for the build, so switching the project's preset to Astro in Vercel's dashboard is optional; if
+  the owner switches it, do it just before the release merge, since `main` still builds Nextra.
+- **After the merge deploys, check PROD (read-only):** every path in the URL list served at the
+  bare path from `dist/<path>/index.html`, with a trailing slash 308-redirecting to it (the docs
+  don't say so outright, G8); internal links; the `/nextjs/*` redirects (308s); search; the
+  encrypted images and logo; and Analytics receiving page views with no adapter (G6: Vercel's
+  docs disagree on it).
+- **Rollback:** if the preset was switched, set it (and any build setting changed) back to
+  Next.js first; then revert the release merge on `main` and push the revert, so Vercel builds the
+  Nextra site again. If a deployment ran before the preset was restored, redeploy the revert once
+  it is. Then merge `main` back into `dev`, as for a hotfix, and fix forward on `dev`.
 
 ## Decisions
 
@@ -490,6 +452,8 @@ with an agent at their side. It starts once Phase 5 has merged into `cw-1-astro`
 **Status:** ✅ overturned · for phases 1, 2, 3 and 4
 **Options:** A: astro/ folder on main, each phase merges, Nextra keeps deploying · B: replace in place on one branch that merges only at cut-over **Recommend:** A, because main deploys on every push: A lets each phase merge and be checked on its own while the live site stays on Nextra; B leaves five phases of work unmerged on one branch
 **Ruling** (operator, relayed by the Director, 2026-12-10): "1. B" → one long-lived branch (cw-1-astro) replaces Nextra in place and merges into main only at the cut-over; Phases 1–5 rewritten for it
+
+**Superseded in part** (2026-12-10): the owner's change that day ("Setup a `dev` branch like the other repos use, and set it as the integration branch. This ticket no longer includes prod deployment") replaced the `cw-1-astro` branch with `dev`; phases merge into `dev`, and there is no cut-over merge. Not re-ruled.
 
 ### D2: Do all current URLs stay exactly as they are?
 **Status:** ✅ confirmed · for phase 2
@@ -511,6 +475,13 @@ with an agent at their side. It starts once Phase 5 has merged into `cw-1-astro`
 **Options:** A: push the cut-over branch for a Vercel preview deployment, check it, then the owner switches the framework preset and merges · B: local build and preview only, then the owner switches the preset and merges **Recommend:** A, because a preview runs Vercel's own build, Analytics and paths before main changes; it needs one branch push, which the owner approves
 **Ruling** (operator, relayed by the Director, 2026-12-10): "5. B" → local build and preview only, no Vercel preview push; the owner switches the Vercel preset, merges and pushes, then checks the live site
 
+**Superseded in part** (2026-12-10): the owner's change that day ("This ticket no longer includes prod deployment") took the cut-over out of CW-1: Phase 5 ends with the local check on `dev`, and the preset switch, merge, push and live checks belong to a release ([Release notes for the owner](#release-notes-for-the-owner)). Not re-ruled.
+
 ### D6: Is Starlight's default dark theme right to build on? Screenshots of the placeholder home page and the sample page (homepage/common), dark mode, desktop and 390 px, are in the hand-back; preview it with npm run preview in the cw-1-astro worktree. Starlight's theme selector starts on Auto (the OS's choice), with no setting to start dark: a forced-dark default needs a small override. With no custom CSS the black line-art logo is barely visible on the dark header (the old site tinted it with a CSS filter), and headings are white, not the old green.
-**Status:** ❓ open · for phase 2
+**Status:** ✅ answered · for phase 2
 **Options:** A: build on it as is · B: restyle first (a new ticket) · C: build on it, plus two small tweaks in Phase 2: force dark by default and tint the logo as the old site did **Recommend:** A, because it is the least to keep current, the point of the move, and D4 already ruled restyling a later ticket; if the near-invisible logo or the Auto theme bothers you, C fixes just those two with a few lines
+**Ruling** (operator, relayed by the Director, 2026-12-10): "I'm not a fan of the default styling, but it's good enough for this ticket to do the conversion." → build on Starlight's default dark theme for the conversion; styling moves to the new theming ticket
+
+### D7: When should dev build as Astro on Vercel? vercel.json (framework astro, npm run build, dist, trailingSlash false) is Phase 5's step, so until then a dev push (only on your go-ahead) makes a Vercel Preview with the project's Next.js preset, which fails for the Astro site. vercel.json lives on dev only, so main keeps building Nextra either way. A Preview build also runs postinstall's decrypt, so it needs IMAGE_ENC_KEY set for Vercel's Preview environment (not checked). A stable Preview branch domain for dev (as your other repos have: dev.<site>) is your option, separate from this.
+**Status:** ❓ open · for phase 3
+**Options:** A: keep vercel.json in Phase 5; no dev Preview builds until then · B: move the vercel.json step into Phase 3, so a dev push from then on builds a working Preview; Phase 4 adds its /nextjs/* redirects there and Phase 5 only checks it · C: B, plus you add a dev Preview branch domain in Vercel (your step, outside CW-1) **Recommend:** B, because it is the same few lines moved earlier, touches nothing main deploys, and lets you push dev and look at a real Vercel build whenever you want; C if you want a stable DEV address like your other repos

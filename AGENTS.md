@@ -18,7 +18,8 @@ The core rules for every agent in this repo. They override generic defaults.
 - **Search:** [Pagefind](https://pagefind.app). `npm run build`'s `postbuild` runs
   [build-search-index.sh](build-search-index.sh), which finds the prerendered HTML and writes the
   index to the gitignored `public/_pagefind/`.
-- **Deploy:** Vercel builds and deploys every push to `main`. There is no other pipeline.
+- **Deploy:** Vercel builds and deploys every push to `main` (production). Work lands on `dev`
+  first; see [Branches and releases](#branches-and-releases).
 - **Pinned for Nextra:** `package.json` overrides `zod` to 4.3.6, because later zod rejects
   `nextra-theme-docs` 4.6.1's Layout props. The move off Nextra is planned as `CW-1`.
 
@@ -33,10 +34,37 @@ npm run encrypt    # encrypt new files in public/enc
 ```
 
 - ⛔ No dependency change, build or deploy unless the task asks for it. A push to `main` is a
-  deploy: push only when the owner asks.
+  production deploy: push only when the owner asks.
 - A fresh clone runs `brew install gitleaks` and `git config core.hooksPath .githooks` once, then
   checks that `git config core.hooksPath` prints `.githooks` before its first commit
   ([README](README.md#secret-scanning-pre-commit-hook)).
+
+<a id="branches-and-releases"></a>
+
+## Branches and releases
+
+| Name  | Where                                       | Branch           |
+| ----- | ------------------------------------------- | ---------------- |
+| LOCAL | `npm run build` + `npm run preview`         | a working branch |
+| DEV   | none yet: a Vercel Preview of `dev` (below) | `dev`            |
+| PROD  | `www.chillweb.net`                          | `main`           |
+
+- **`dev` is the integration branch** (`"integrationBranch": "dev"` in `docs/tracker.json`). The
+  main checkout sits on `dev`; `main` is never checked out for daily work. Workers branch from
+  `dev` in their own Atrium worktrees, and a Director merges finished work into `dev` locally once
+  its checks pass.
+- **Page edits go to `dev`**, not `main`, like any other change: `dev` runs far ahead of `main`.
+- ⛔ **Never push `dev` or `main` without the owner's go-ahead.** No database here: the only
+  deployed state is what Vercel builds from a pushed branch.
+- **Release:** periodic, on the owner's word: a GitHub pull request from `dev` to `main`. Merging
+  it is the owner's call; on their word a Director may open and land it. Before it, a full LOCAL
+  check on `dev` (clean `npm install`, `npm run build`, `npm run preview`); after it, a read-only
+  PROD smoke check (pages, search, images, redirects) before calling it shipped.
+- **Hotfix:** branch off `main`, pull request to `main`, then merge `main` back into `dev`.
+- **DEV:** a pushed `dev` builds as a Vercel Preview deployment on its own `*.vercel.app` host.
+  A stable Preview branch domain for `dev` (as the owner's other repos have) is the owner's option,
+  not set up; after a `dev` push, smoke-check that Preview. Until `vercel.json` names Astro, a `dev`
+  Preview builds with the project's Next.js preset and fails (CW-1 D7).
 
 ## Collaboration
 
@@ -56,8 +84,8 @@ npm run encrypt    # encrypt new files in public/enc
 - **The queue:** [docs/proposals/_implementation-order.md](docs/proposals/_implementation-order.md)
   is the to-do list; ids are `CW-<n>`. Proposals, plans, bugs and tech debt live under `docs/`, and
   their rules are in [.claude/rules/planning.md](.claude/rules/planning.md).
-- <a id="commit-to-main"></a>**Commit on `main`**, only when the owner asks; pushing needs its own
-  ask. Every commit message made for an Atrium card names it (`ATR-<n>`).
+- <a id="commit-to-main"></a>**Commit on `dev`** (the integration branch), only when the owner
+  asks; pushing needs its own ask ([Branches and releases](#branches-and-releases)). Every commit message made for an Atrium card names it (`ATR-<n>`).
   - Exception: a Director's worker commits on its own worktree branch, as
     [Director runs](.claude/rules/tracker-verbs.md#plans) says.
 - ⛔ **Wrong session:** an id with another repo's prefix, or one not in this repo's queue, means the

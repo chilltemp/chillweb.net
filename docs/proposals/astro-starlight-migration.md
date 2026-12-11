@@ -47,7 +47,12 @@ Rebuild the site on [Astro](https://astro.build) with the
   the build.
 
 The plan is [astro-starlight-migration-plan.md](../plans/astro-starlight-migration-plan.md). Its
-`## Decisions` section holds the owner's rulings of 2026-12-10: the new site replaces Nextra in place
-on one branch that merges only at the cut-over, every URL stays except the `/nextjs/` notes (moved to
-a "This site" section, with redirects), Starlight's default dark theme first, and the cut-over
-checked by a local build and preview.
+`## Decisions` section holds the owner's rulings of 2026-12-10: the new site replaces Nextra in place,
+every URL stays except the `/nextjs/` notes (moved to a "This site" section, with redirects), and it
+is built on Starlight's default dark theme (restyling is [CW-3](starlight-theming.md)).
+
+**Scope changed 2026-12-10** (the owner: "Setup a `dev` branch like the other repos use, and set it
+as the integration branch. This ticket no longer includes prod deployment"): the phases merge into
+`dev`, and CW-1 ends when the converted site is complete and checked locally there. Deploying it is
+a later `dev` → `main` release, on the owner's word
+([Branches and releases](../../AGENTS.md#branches-and-releases)).

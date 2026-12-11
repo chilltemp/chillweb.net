@@ -78,7 +78,7 @@ dependent phase starts until it passes.
 
 - An acceptance criterion phrased "verify that X behaves as assumed" is misfiled: it is a
   precondition. Lift it into Phase 0.
-- A spike changes nothing that ships: no push, no deploy, no dependency change on `main`. Its output
+- A spike changes nothing that ships: no push, no deploy, no dependency change on `dev` or `main`. Its output
   is its completion log. Give it pass/fail gates, and say in the plan what happens on each.
 - Read the vendor's docs or release notes for the **current** version, not model memory.
 - A dependent phase may be written before the spike returns, marked on its first line
