@@ -8,7 +8,7 @@ approved:
 
 # Plan: Move the site from Nextra to Astro + Starlight (CW-1)
 
-**Status:** Phase 0 ⬜ · Phase 1 ⬜ · Phase 2 ⬜ · Phase 3 ⬜ · Phase 4 ⬜ · Phase 5 ⬜ · Phase 6 ⬜
+**Status:** Phase 0 🟡 · Phase 1 ⬜ · Phase 2 ⬜ · Phase 3 ⬜ · Phase 4 ⬜ · Phase 5 ⬜ · Phase 6 ⬜
 
 Requirements: [the CW-1 proposal](../proposals/astro-starlight-migration.md). Rebuild the site on
 Astro + Starlight with every page, image and URL kept, bring every dependency current (the held
@@ -97,7 +97,7 @@ G2–G8 → record what differs in the completion log, rewrite the affected phas
 release page, or the scratch project's output); the versions for Phase 1 listed; Phases 1–6
 confirmed or rewritten.
 
-**Completion log** — _status: ⬜ not started_
+**Completion log** — _status: 🟡 in progress_
 
 <a id="the-cw-1-astro-branch"></a>
 
