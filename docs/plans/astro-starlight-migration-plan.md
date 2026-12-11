@@ -8,7 +8,7 @@ approved:
 
 # Plan: Move the site from Nextra to Astro + Starlight (CW-1)
 
-**Status:** Phase 0 ✅ · Phase 1 ⬜ · Phase 2 ⬜ · Phase 3 ⬜ · Phase 4 ⬜ · Phase 5 ⬜ · Phase 6 ⬜
+**Status:** Phase 0 ✅ · Phase 1 ✅ · Phase 2 🔒 · Phase 3 ⬜ · Phase 4 ⬜ · Phase 5 ⬜ · Phase 6 ⬜
 
 Requirements: [the CW-1 proposal](../proposals/astro-starlight-migration.md). Rebuild the site on
 Astro + Starlight with every page, image and URL kept, bring every dependency current (the held
@@ -284,7 +284,62 @@ box and the sample page in the default dark theme; the tree has no Next or Nextr
 the first bullet lists; `git status` shows no decrypted file; the D4 entry is open on Phase 2 with
 the screenshots in the hand-back.
 
-**Completion log** — _status: ⬜ not started_
+**Completion log** — _status: ✅ done_
+
+Built 2026-12-10 (ATR-735) on `cw-1-p1`, off `cw-1-astro`. The repo root is a Starlight site with a
+placeholder home page and one sample page; `src/content/<topic>/` is untouched for Phase 2.
+
+- **Added:** `astro` 7.5.0, `@astrojs/starlight` 0.43.2, `sharp` ^0.35.3 (0.35.6 installed),
+  `@vercel/analytics` 2.0.1 (pinned exact, as Phase 0 listed); `"type": "module"`,
+  `"engines": { "node": ">=22.23.4" }`; scripts `dev`, `build`, `preview`, `astro`.
+  `astro.config.mjs` as the Build says; `src/content.config.ts` (the template's `docsLoader` and
+  `docsSchema`); `src/components/Head.astro` (Starlight's `Head`, then `<Analytics />`);
+  `src/content/docs/index.mdx` (placeholder, `sidebar.label: home`) and
+  `src/content/docs/homepage/common.mdx` (the sample: H1 → `title`, `filename=` → `title=`). The
+  sidebar holds `home` and the Homepage group only. `package-lock.json` regenerated from scratch.
+- **Removed files:** `next.config.ts`; `src/app/` (`layout.tsx`, `[[...mdxPath]]/page.tsx`,
+  `styles.css`, `tailwind-colors.css`); `src/mdx-components.ts`; `src/interfaces.ts`;
+  `build-search-index.sh`; `public/file.svg`, `globe.svg`, `next.svg`, `vercel.svg`, `window.svg`;
+  `eslint.config.mjs`. `next-env.d.ts` was never tracked and was absent from the worktree.
+- **Removed packages and scripts:** `next`, `nextra`, `nextra-theme-docs`, `react`, `react-dom`,
+  `@types/react`, `@types/react-dom`, `eslint-config-next`, `pagefind`, and `eslint` itself; the
+  `start`, `lint` and `postbuild` scripts; the `zod` override. **`npm run lint` is removed** until
+  Phase 3 settles the lint setup. `typescript` ^5 and `@types/node` ^22 stay for Phase 3 to bump.
+  The lockfile still holds `pagefind` 1.6.0 (Starlight's own dependency) and `zod` 4.6.7 (Astro's):
+  both transitive, neither a direct dependency nor an override (`npm ls pagefind zod`).
+- **Kept:** `prepare`, `postinstall`, `encrypt`; `public/enc/` and the `/public/enc/*` ignore rule.
+- `tsconfig.json`: extends `astro/tsconfigs/strict`, excludes `dist`, `.tmp`, `presentations`,
+  `node_modules`. `.gitignore`: `dist/` and `.astro/` added; `/.next/`, `/out/`, `next-env.d.ts`
+  and `_pagefind/` removed.
+
+**Evidence:**
+
+- `npm install` (fresh, no lockfile): decrypts all 8 `public/enc/*.enc`, then
+  `added 277 packages … 6 moderate severity vulnerabilities` (the `css-what` advisories Phase 0
+  found; Phase 3's).
+- `npm run build`: `3 page(s) built`, `[starlight:pagefind] Found 3 HTML files`, sitemap written.
+  Two warnings, both Starlight's with no i18n and no custom 404 page, harmless:
+  `The collection "i18n" does not exist or is empty` and `Entry docs → 404 was not found`. The
+  untouched `src/content/<topic>/` folders raise no warning: `docsLoader` reads `src/content/docs/`.
+- Built `<head>`: the 96×96 PNG, `.ico`, SVG favicon, apple-touch icon, manifest and
+  `apple-mobile-web-app-title`, plus the `@vercel/analytics` 2.0.1 script; the logo as
+  `/_astro/code.L_5ahX8g.svg`; the sample's code frame titled `custom.js`; sidebar link
+  `href="/homepage/common"`.
+- `npm run preview` (Astro 7's preview runs as a background server; `astro preview stop` stops it):
+  200 for `/`, `/homepage/common`, `/enc/code.svg`, `/enc/favicon.ico`, `/enc/favicon.svg`,
+  `/enc/favicon-96x96.png`, `/enc/apple-touch-icon.png`, `/enc/site.webmanifest`,
+  `/pagefind/pagefind.js`; `/homepage/common/` 404s, as G8 found. Search for `replaceAllText` in
+  the search dialog lists `/homepage/common` (Starlight strips the trailing slash Pagefind's own
+  URL carries).
+- `git status --ignored`: the 8 decrypted files show only as ignored; nothing untracked.
+- D4 screenshots (dark mode, set with the theme selector; desktop 1280 px and narrow 390 px), in the
+  worker's worktree, `.tmp/d4/`: `home-desktop.png`, `home-narrow.png`, `common-desktop.png`,
+  `common-narrow.png`, `search-desktop.png`.
+
+**Found for the D4 question:** the logo is black line art, which the old site tinted with a CSS
+filter (`.logo { filter: invert(0.5) sepia(1) saturate(5) hue-rotate(175deg) }`, in the removed
+`src/app/styles.css`); with no custom CSS it is barely visible on Starlight's dark header. The old
+site also coloured its headings green. Both are left to the owner's D4 answer.
 
 ## Phase 2 — Content move
 
@@ -316,7 +371,7 @@ path in the URL list returns its page in `npm run preview`, and every internal l
 page opens its target; search finds a phrase from each section; spot screenshots of one page per
 section beside the live site.
 
-**Completion log** — _status: ⬜ not started_
+**Completion log** — _status: 🔒 blocked (was ⬜ not started)_
 
 ## Phase 3 — Dependencies
 
@@ -455,3 +510,7 @@ with an agent at their side. It starts once Phase 5 has merged into `cw-1-astro`
 **Status:** ✅ overturned · for phase 5
 **Options:** A: push the cut-over branch for a Vercel preview deployment, check it, then the owner switches the framework preset and merges · B: local build and preview only, then the owner switches the preset and merges **Recommend:** A, because a preview runs Vercel's own build, Analytics and paths before main changes; it needs one branch push, which the owner approves
 **Ruling** (operator, relayed by the Director, 2026-12-10): "5. B" → local build and preview only, no Vercel preview push; the owner switches the Vercel preset, merges and pushes, then checks the live site
+
+### D6: Is Starlight's default dark theme right to build on? Screenshots of the placeholder home page and the sample page (homepage/common), dark mode, desktop and 390 px, are in the hand-back; preview it with npm run preview in the cw-1-astro worktree. Starlight's theme selector starts on Auto (the OS's choice), with no setting to start dark: a forced-dark default needs a small override. With no custom CSS the black line-art logo is barely visible on the dark header (the old site tinted it with a CSS filter), and headings are white, not the old green.
+**Status:** ❓ open · for phase 2
+**Options:** A: build on it as is · B: restyle first (a new ticket) · C: build on it, plus two small tweaks in Phase 2: force dark by default and tint the logo as the old site did **Recommend:** A, because it is the least to keep current, the point of the move, and D4 already ruled restyling a later ticket; if the near-invisible logo or the Auto theme bothers you, C fixes just those two with a few lines
