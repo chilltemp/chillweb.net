@@ -31,6 +31,30 @@ operator" is the site's owner.
 - **Decisions:** every question the operator owes on a plan is a `## Decisions` entry, made
   and ruled with the `decision` skill, which also says when to continue on a guess and when to
   pause. ⛔ Only the operator rules.
+- **Director runs:** a Director launches an approved phase with `delegate-phase <id> --repo
+  <path>` (the `delegate-phase` skill). Its worker commits on its own `<id>-p<N>` worktree branch
+  and never merges; the Director checks the hand-back with `phase check` (the `phase-check`
+  skill), then merges it into the integration branch under the approval, one merge at a time,
+  and runs `phase merged`. A failed post-merge check → the Director re-runs it once; failing
+  again, it reverts the merge and takes it to the operator. A merge conflict goes back to the
+  worker. ⛔ A paused phase never merges. This is the Director exception to
+  [Commit on `main`](../../AGENTS.md#commit-to-main).
+- **Working a bug:** an open bug can be fixed with no plan, as one bug run, once the operator
+  queues it ("queue up <id>"): record that with `plan approve <id> --via "<their words>"` and no
+  `--phases`. The approval is on the ticket, and covers one run and merging its hand-back into
+  `main`: the whole `<id>-fix` when the run ends `fixed` or changed no code, else only its record
+  (the ticket, the queue, the index and the ticket files it filed or touched, on `<id>-record`,
+  built by `ticket record`); its code and tests stay on the kept `<id>-fix` for the next run. A
+  Director launches it with `delegate-phase <id>` on `<id>-fix`. The run reproduces the bug in a
+  failing test, finds the cause, fixes it, and ends with
+  `ticket outcome <id> fixed|needs-plan|paused|stopped`: `fixed`; `needs-plan` for a complex fix
+  (the findings and a suggested phase shape in `## Investigation`; the operator orders the plan);
+  `paused` on a question the operator owes (a `## Decisions` entry in the ticket); `stopped` when
+  it can't reproduce, needs evidence only the operator can gather, finds the behaviour correct or
+  really tech debt (a `ticket rule` recommended), needs a push or a Vercel change, or depends on
+  another row. The record lives in the ticket. Any outcome but `fixed` holds the bug until the
+  operator approves it again. ⛔ For bugs only: tech debt and proposals keep their own paths.
+  ⛔ Filing never authorizes a fix.
 
 <a id="tickets"></a>
 

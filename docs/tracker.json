@@ -24,7 +24,16 @@
   "formatter": null,
   "checks": {
     "plan": "soft",
-    "phase": "soft"
+    "phase": "soft",
+    "postMerge": [
+      {
+        "name": "queue",
+        "run": [
+          "~/.agents/skills/queue/scripts/queue.sh",
+          "check"
+        ]
+      }
+    ]
   },
   "adopted": {
     "core": 2,
@@ -32,9 +41,26 @@
     "rule-archive": 5,
     "plan-check": 4,
     "decision": 4,
-    "queue": 7
+    "queue": 7,
+    "delegate": 3
   },
   "tickets": {
     "format": "frontmatter"
+  },
+  "delegate": {
+    "adapter": "claude-code",
+    "reviews": {
+      "codex": {
+        "phase": "adversarial-review phase {id} --phase {phase}",
+        "bug": "adversarial-review bug {id}"
+      },
+      "opus": {
+        "phase": "adversarial-review opus phase {id} --phase {phase}",
+        "bug": "adversarial-review opus bug {id}"
+      }
+    },
+    "review": [
+      "codex"
+    ]
   }
 }
