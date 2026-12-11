@@ -49,3 +49,6 @@ _pagefind/
 
 # scratch for agents and the tracker skills
 .tmp/
+
+# owner-local talk material, not yet published (CW-2)
+/presentations/
