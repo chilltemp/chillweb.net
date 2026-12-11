@@ -26,5 +26,5 @@ is a one-line diff. Never align it, and never remove the comment above it. Run `
 <!-- prettier-ignore -->
 | # | Item | Sprint | Status | Notes |
 | --- | --- | --- | --- | --- |
-| CW-1 | [`plans/astro-starlight-migration-plan`](../plans/astro-starlight-migration-plan.md) |  | ⬜ not started |  |
+| CW-1 | [`plans/astro-starlight-migration-plan`](../plans/astro-starlight-migration-plan.md) |  | 🟡 partial | Next: Phase 1 |
 | CW-2 | [`proposals/teaching-the-agents-writeup`](teaching-the-agents-writeup.md) |  | ⬜ not started | Blocked: CW-1, the move to Astro + Starlight |
