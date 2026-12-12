@@ -8,7 +8,7 @@ approved:
 
 # Plan: Move the site from Nextra to Astro + Starlight (CW-1)
 
-**Status:** Phase 0 ✅ · Phase 1 ✅ · Phase 2 ✅ · Phase 3 🟡 · Phase 4 ⬜ · Phase 5 ⬜
+**Status:** Phase 0 ✅ · Phase 1 ✅ · Phase 2 ✅ · Phase 3 🔒 · Phase 4 ⬜ · Phase 5 ⬜
 
 Requirements: [the CW-1 proposal](../proposals/astro-starlight-migration.md). Rebuild the site on
 Astro + Starlight with every page, image and URL kept, bring every dependency current (the held
@@ -431,7 +431,7 @@ redirects (D3).
 the owner has ruled on what remains; `npm run lint` (if kept) passes; the build and the Phase 2 URL
 list still pass; `vercel.json` is valid against Vercel's schema and names the Astro framework.
 
-**Completion log** — _status: 🟡 in progress_
+**Completion log** — _status: 🔒 blocked (was 🟡 in progress)_
 
 Worked 2026-12-11 (ATR-751) on `cw-1-p3`, off `dev`. Every dependency is at its latest release and
 `vercel.json` builds `dev` as Astro (D7). The one criterion not met is `npm audit`: the 6 `css-what`
@@ -598,3 +598,8 @@ word) must watch, because only a live deploy proves it.
 **Status:** ✅ answered · for phase 3
 **Options:** A: keep vercel.json in Phase 5; no dev Preview builds until then · B: move the vercel.json step into Phase 3, so a dev push from then on builds a working Preview; Phase 4 adds its /nextjs/* redirects there and Phase 5 only checks it · C: B, plus you add a dev Preview branch domain in Vercel (your step, outside CW-1) **Recommend:** B, because it is the same few lines moved earlier, touches nothing main deploys, and lets you push dev and look at a real Vercel build whenever you want; C if you want a stable DEV address like your other repos
 **Ruling** (operator, relayed by the Director, 2026-12-11): "D7 B" → Phase 3 adds vercel.json (framework astro, npm run build, dist, trailingSlash false); Phase 4 adds its /nextjs/* redirects there; Phase 5 only checks it. Owner confirms IMAGE_ENC_KEY is set in all Vercel environments.
+
+### D8: npm audit still reports 6 moderate advisories, all css-what 7.0.0 (GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942, GHSA-9j36-46c5-8qff) under svgo 4.1.0 (its latest) under astro 7.5.1. Astro loads svgo only when a config opts into svgoOptimizer, which this site's doesn't, so the build never runs it. Accept them, or add an overrides entry for css-what?
+**Status:** 🛑 paused · phase 3 · risk shared · rework S
+**Options:** A: accept the 6 advisories; no override, and Phase 3 closes with npm audit as is · B: add "overrides": { "css-what": "8.1.0" } to package.json (tested, reverted: npm audit 0, svgo optimize runs with it); drop it once svgo takes css-what 8 **Recommend:** A, because the vulnerable code never runs in this build (svgo is opt-in and unused), and an override is the kind of pin this move set out to remove (the zod one); B if you want npm audit at 0
+**Stopped at:** every Phase 3 step and check done except npm audit; done so far: aef0571, 5e022e2, c1ac8c7
