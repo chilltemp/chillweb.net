@@ -15,6 +15,10 @@ The core rules for every agent in this repo. They override generic defaults.
   `/nextjs/*` redirects; [src/components/Head.astro](src/components/Head.astro) adds Vercel
   Analytics to Starlight's head. The look is [src/styles/custom.css](src/styles/custom.css)
   (`customCss`), dark only via `ThemeProvider.astro` and an empty `ThemeSelect.astro` there.
+- **Page frontmatter:** `lastUpdated: <YYYY-MM-DD>` is the shown date (never git): a content edit
+  sets it to the edit's date, a formatting-only edit leaves it, a new page starts at its creation
+  date. A page with no `##`/`###` heading sets `tableOfContents: false`; a new folder's
+  `index.mdx` sets `sidebar: { label: "Overview" }`.
 - **Encrypted files:** licensed images and other files that may be served but not redistributed live
   in [public/enc/](public/enc/) as `*.enc`, encrypted with `IMAGE_ENC_KEY` (from the environment or
   the gitignored `.env.local`). `npm install`'s `postinstall` runs `decrypt-files.sh ./public/enc`;

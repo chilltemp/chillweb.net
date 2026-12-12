@@ -34,6 +34,9 @@ export default defineConfig({
         { tag: 'meta', attrs: { name: 'apple-mobile-web-app-title', content: 'chillweb.net' } },
         { tag: 'link', attrs: { rel: 'manifest', href: '/enc/site.webmanifest' } },
       ],
+      // "Edit page" opens the file on dev, where page edits go. No lastUpdated key: the date shown
+      // is the page's frontmatter lastUpdated only, never a git date (CW-3 G7).
+      editLink: { baseUrl: 'https://github.com/chilltemp/chillweb.net/edit/dev/' },
       // The site's colours, logo tint and column width (CW-3).
       customCss: ['./src/styles/custom.css'],
       expressiveCode: {
