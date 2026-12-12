@@ -8,7 +8,7 @@ approved:
 
 # Plan: Move the site from Nextra to Astro + Starlight (CW-1)
 
-**Status:** Phase 0 ✅ · Phase 1 ✅ · Phase 2 ✅ · Phase 3 🔒 · Phase 4 ⬜ · Phase 5 ⬜
+**Status:** Phase 0 ✅ · Phase 1 ✅ · Phase 2 ✅ · Phase 3 ⬜ · Phase 4 ⬜ · Phase 5 ⬜
 
 Requirements: [the CW-1 proposal](../proposals/astro-starlight-migration.md). Rebuild the site on
 Astro + Starlight with every page, image and URL kept, bring every dependency current (the held
@@ -427,7 +427,7 @@ redirects (D3).
 the owner has ruled on what remains; `npm run lint` (if kept) passes; the build and the Phase 2 URL
 list still pass.
 
-**Completion log** — _status: 🔒 blocked (was ⬜ not started)_
+**Completion log** — _status: ⬜ not started_
 
 ## Phase 4 — Docs
 
@@ -542,5 +542,6 @@ word) must watch, because only a live deploy proves it.
 **Ruling** (operator, relayed by the Director, 2026-12-10): "I'm not a fan of the default styling, but it's good enough for this ticket to do the conversion." → build on Starlight's default dark theme for the conversion; styling moves to the new theming ticket
 
 ### D7: When should dev build as Astro on Vercel? vercel.json (framework astro, npm run build, dist, trailingSlash false) is Phase 5's step, so until then a dev push (only on your go-ahead) makes a Vercel Preview with the project's Next.js preset, which fails for the Astro site. vercel.json lives on dev only, so main keeps building Nextra either way. A Preview build also runs postinstall's decrypt, so it needs IMAGE_ENC_KEY set for Vercel's Preview environment (not checked). A stable Preview branch domain for dev (as your other repos have: dev.<site>) is your option, separate from this.
-**Status:** ❓ open · for phase 3
+**Status:** ✅ answered · for phase 3
 **Options:** A: keep vercel.json in Phase 5; no dev Preview builds until then · B: move the vercel.json step into Phase 3, so a dev push from then on builds a working Preview; Phase 4 adds its /nextjs/* redirects there and Phase 5 only checks it · C: B, plus you add a dev Preview branch domain in Vercel (your step, outside CW-1) **Recommend:** B, because it is the same few lines moved earlier, touches nothing main deploys, and lets you push dev and look at a real Vercel build whenever you want; C if you want a stable DEV address like your other repos
+**Ruling** (operator, relayed by the Director, 2026-12-11): "D7 B" → Phase 3 adds vercel.json (framework astro, npm run build, dist, trailingSlash false); Phase 4 adds its /nextjs/* redirects there; Phase 5 only checks it. Owner confirms IMAGE_ENC_KEY is set in all Vercel environments.
