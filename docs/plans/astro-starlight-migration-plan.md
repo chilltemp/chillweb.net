@@ -601,7 +601,7 @@ pushed or deployed: the release is the owner's `dev` → `main` pull request
 - **`vercel.json`** (D7, as Phases 3 and 4 committed it), unchanged: `"framework": "astro"`,
   `"buildCommand": "npm run build"`, `"outputDirectory": "dist"`, `"trailingSlash": false`, and
   the three `/nextjs/*` → `/site/*` `redirects`, with the `$schema` line.
-- **Closed CW-1:** the proposal's frontmatter is `status: fixed`; `index generate` (up to date, no
+- **Closed CW-1:** the proposal's frontmatter is `status: fixed` with `atr: [ATR-756]` (added after the codex review); `index generate` (up to date, no
   ticket sections to change); the docs index lists the plan as Done and the proposal as fixed;
   the status line and the queue row are ✅. CW-2's and CW-3's Notes still read "Blocked: CW-1",
   left to the Director or the owner once this merges (a worker updates only its own row).
