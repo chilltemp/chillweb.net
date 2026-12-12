@@ -63,8 +63,8 @@ npm run encrypt    # encrypt new files in public/enc
 - **Hotfix:** branch off `main`, pull request to `main`, then merge `main` back into `dev`.
 - **DEV:** a pushed `dev` builds as a Vercel Preview deployment on its own `*.vercel.app` host.
   A stable Preview branch domain for `dev` (as the owner's other repos have) is the owner's option,
-  not set up; after a `dev` push, smoke-check that Preview. Until `vercel.json` names Astro, a `dev`
-  Preview builds with the project's Next.js preset and fails (CW-1 D7).
+  not set up; after a `dev` push, smoke-check that Preview. `dev`'s `vercel.json` names Astro, so a
+  `dev` Preview builds the Astro site whatever the project's preset says (CW-1 D7).
 
 ## Collaboration
 
