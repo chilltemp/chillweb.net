@@ -369,6 +369,8 @@ Rollback: revert the phase's merge.
   Starlight's place. PROD's dates came from Nextra's git timestamps (home showed 2025-06-26);
   LOCAL's are the seeded content dates. The mobile menu button stays Starlight's light circle
   (Phase 1's call), unchanged.
+- **Review (codex), low, fixed:** the closed proposal lacked its card; `atr: [ATR-761]` added to
+  its frontmatter (tracker-verbs: a fix adds its card to `atr`). No site defect found.
 - **Gotcha:** a fresh worktree has no `node_modules`; `npm ci` runs the decrypt `postinstall`
   from the copied `.env.local`.
 
