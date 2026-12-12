@@ -8,7 +8,7 @@ approved:
 
 # Plan: Restyle the Starlight site to the old green, dark-only look (CW-3)
 
-**Status:** Phase 0 ✅ · Phase 1 ⬜ · Phase 2 ⬜
+**Status:** Phase 0 ✅ · Phase 1 ✅ · Phase 2 ⬜
 
 Requirements: [the CW-3 proposal](../proposals/starlight-theming.md), with its 2026-12-11 visual
 comparison (PROD's Nextra site beside LOCAL's default Starlight) and the owner's answers. Restyle
@@ -226,9 +226,45 @@ Rollback: revert the phase's merge; nothing else depends on it.
 - Body text and links pass WCAG AA contrast (4.5:1) on `#111`; the current sidebar entry's text
   passes on its fill. List the ratios.
 
-**Completion log** — _status: ⬜ not started_
+**Completion log** — _status: ✅ done_
 
-<!-- What landed · the evidence · every decision, deviation and gotcha a later phase consumes -->
+- **Landed:** `src/styles/custom.css` (palette, `--sl-content-width: 52rem`, page `h1`/`h2`/`h3`,
+  current sidebar entry, logo tint and title, the hidden `.social-icons::after` divider), registered
+  as `customCss`; `src/components/ThemeProvider.astro` (one inline script setting
+  `data-theme="dark"`) and an empty `ThemeSelect.astro`, registered beside `Head`;
+  `expressiveCode.styleOverrides` `codeBackground` and `frames.terminalBackground` `#111111`,
+  `dark-plus` kept; one or two lines each in the README's intro and AGENTS.md's "The site".
+- **Checks:** `npm run build`: 18 pages, Pagefind index. `npx tsc --noEmit`: 0. **Gotcha:** in a
+  fresh worktree `tsc` fails (`Cannot find module 'astro:content'`) until a build (or
+  `astro sync`) has written `.astro/types`; run it after the build.
+- **Screenshots** (`.tmp/cw-3-p1/`, `astro preview` on :4331, Atrium browser, OS light emulated
+  and `localStorage['starlight-theme'] = 'light'`): `local_<page>-{1440,390}.png` beside
+  `prod_<page>-{1440,390}.png` for `_`, `homepage`, `homepage_common`, `scanner`,
+  `site_encrypted_git_files` (PROD `/nextjs/…`), `mac_dvd`; `local_homepage-390-menu.png`.
+  Computed values and the sweep script in `sweep.log` and `scripts/sweep.sh`.
+- **Computed, all six pages, both widths:** `body` `rgb(228,231,236)` on `rgb(17,17,17)`; header
+  and sidebar `rgb(17,17,17)`, header border `rgb(38,38,38)`; page `h1` `rgb(34,197,94)`; `h2`
+  `rgb(16,185,129)`, `h3` `rgb(20,184,166)` where present; current sidebar entry
+  `rgb(34,197,94)` on `rgb(5,46,22)`; links `rgb(187,247,208)`; title `rgb(255,255,255)`; logo
+  filter `invert(0.5) sepia(1) saturate(5) hue-rotate(175deg)`; code `pre` `rgb(17,17,17)`;
+  content column 788 px at 1440 with the TOC (832 px without, Phase 0's G6), 358 px at 390.
+- **Dark only:** `data-theme` `dark` with stored `light` and OS light on every page; zero theme
+  selectors at 1440 and 390 px, the open mobile menu included; divider `::after` `display: none`.
+  No flash: `dist/` holds no `starlight-theme` read and no `prefers-color-scheme: light` rule; the
+  only theme code is the inline `dataset.theme = 'dark'`, and dark is the `:root` default anyway.
+- **Contrast on `#111`:** body text 15.23:1, links 15.58:1, `h1` 8.29:1, `h2` 7.44:1, `h3`
+  7.59:1, title 18.88:1; current sidebar entry green on `#052e16` 6.54:1. All pass AA (4.5:1).
+- **Calls made by screenshot (the plan left them open):** code blocks on `#111`, the page colour,
+  not PROD's black (they read as one surface with the page). The mobile menu button stays
+  Starlight's light circle (Phase 0 noted it as a look call; it matches no target value and reads
+  well on `#111`), left for Phase 2's full check to revisit if the owner wants it changed.
+- **Review (codex), low, fixed:** the unconditional `:root` palette overrode Starlight's print
+  palette, so a print came out on `#111`. The colour rules (palette, headings, current entry, title
+  colour) now sit in `@media screen`; the column width, logo tint, title size and divider rule stay
+  for every medium. Re-checked: rebuilt (18 pages), `tsc` 0, the screen sweep identical
+  (`sweep2.log`); with print media emulated `/scanner` reads `body` `rgb(53,56,65)` on white and
+  headings `rgb(23,24,28)`, Starlight's print palette. **Gotcha for Phase 2:** a new colour rule in
+  `custom.css` goes inside the `@media screen` block.
 
 ## Phase 2 — Page chrome, full check and close
 

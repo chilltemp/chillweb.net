@@ -28,4 +28,4 @@ is a one-line diff. Never align it, and never remove the comment above it. Run `
 | --- | --- | --- | --- | --- |
 | CW-1 | [`plans/astro-starlight-migration-plan`](../plans/astro-starlight-migration-plan.md) |  | ✅ complete |  |
 | CW-2 | [`proposals/teaching-the-agents-writeup`](teaching-the-agents-writeup.md) |  | ⬜ not started |  |
-| CW-3 | [`plans/starlight-theming-plan`](../plans/starlight-theming-plan.md) | current | 🟡 partial | Next: Phase 1 |
+| CW-3 | [`plans/starlight-theming-plan`](../plans/starlight-theming-plan.md) | current | 🟡 partial | Next: Phase 2 |
