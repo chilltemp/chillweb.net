@@ -8,7 +8,7 @@ approved:
 
 # Plan: Move the site from Nextra to Astro + Starlight (CW-1)
 
-**Status:** Phase 0 ✅ · Phase 1 ✅ · Phase 2 ✅ · Phase 3 ✅ · Phase 4 ⬜ · Phase 5 ⬜
+**Status:** Phase 0 ✅ · Phase 1 ✅ · Phase 2 ✅ · Phase 3 ✅ · Phase 4 🟡 · Phase 5 ⬜
 
 Requirements: [the CW-1 proposal](../proposals/astro-starlight-migration.md). Rebuild the site on
 Astro + Starlight with every page, image and URL kept, bring every dependency current (the held
@@ -514,7 +514,7 @@ history; the rewritten pages build and render; each old `/nextjs/…` path redir
 in `npm run preview`; the sidebar's "This site" group lists the three pages and each link opens
 its page, with no NEXT.js group left; `index check` passes.
 
-**Completion log** — _status: ⬜ not started_
+**Completion log** — _status: 🟡 in progress_
 
 ## Phase 5 — Release-ready on `dev`
 
