@@ -125,7 +125,7 @@ and the queue row. Notes, scripts and screenshots in `.tmp/cw-3-p0/` (outside gi
   (Astro 7.5.1). Read: Starlight's CSS, overrides, frontmatter and configuration pages, Expressive
   Code's style-overrides reference, and the installed source (`dist/style/props.css`,
   `dist/components/*.astro`, `dist/utils/routing/data.js`). Vercel's git docs state no clone depth;
-  G7's route makes it moot (the build never reads git).
+  G7's route makes it moot (no shown date comes from git).
 - **Evidence:** `npm run build` (18 pages, Pagefind 21 files) and `npx tsc --noEmit` (0) with the
   scratch edits; built HTML and CSS grepped; `astro preview` on :4329 swept in an Atrium browser at
   1440 × 900 and 390 × 844 with `prefers-color-scheme: light` emulated and
@@ -180,6 +180,12 @@ and the queue row. Notes, scripts and screenshots in `.tmp/cw-3-p0/` (outside gi
   same but undated pages show a git date, which differs between the full checkout (Dec 11, 2026)
   and the depth-1 clone (Dec 12, 2026, the clone's one commit): so Phase 2 leaves `lastUpdated`
   out of the config, and every page that should show a date needs one in its frontmatter.
+  **Narrower than the gate's wording** (codex review): a build still runs git, since
+  `dist/integrations/vite-virtual-modules.js` calls `getAllNewestCommitDate` (`git rev-parse`,
+  `git log … -- src/content/docs`) for its `virtual:starlight/git-info` module whatever
+  `lastUpdated` says. With the config off those dates are collected but never shown: a dated page
+  renders its frontmatter date and an undated one renders none, in a full or a depth-1 checkout.
+  That is what the owner's rule needs, so G7 passes on what is shown, not on git going unread.
 - **G8 Edit link — pass.** `editLink: { baseUrl: 'https://github.com/chilltemp/chillweb.net/edit/dev/' }`
   builds `…/edit/dev/src/content/docs/index.mdx`, `…/homepage/index.mdx`,
   `…/homepage/common.mdx`: the base plus the entry's repo path, the right file.
@@ -241,8 +247,8 @@ PROD, and CW-3 closed.
    `uptime_kuma/index.mdx`. Re-check with `grep -cE '^#{2,3} '` first; a page that gained a
    heading keeps its TOC.
 3. In `astro.config.mjs`: `editLink: { baseUrl: 'https://github.com/chilltemp/chillweb.net/edit/dev/' }`
-   (G8), and no `lastUpdated` key: off, its default, so only a frontmatter date shows and git is
-   never read (G7).
+   (G8), and no `lastUpdated` key: off, its default, so only a frontmatter date shows, never a git
+   date (G7; Starlight still runs `git log` during the build, but doesn't use it).
 4. **Seed each page's `lastUpdated:` date** (the owner's rule, 2026-12-11: a date changes only when
    the content changes, not the formatting). For each page, list its commits on `dev` with
    `git log --follow --format='%h %cs %s' -- <page>` and read each diff, newest first: the date is
