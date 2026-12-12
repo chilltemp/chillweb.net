@@ -8,7 +8,7 @@ approved:
 
 # Plan: Restyle the Starlight site to the old green, dark-only look (CW-3)
 
-**Status:** Phase 0 ✅ · Phase 1 ✅ · Phase 2 ⬜
+**Status:** Phase 0 ✅ · Phase 1 ✅ · Phase 2 🟡
 
 Requirements: [the CW-3 proposal](../proposals/starlight-theming.md), with its 2026-12-11 visual
 comparison (PROD's Nextra site beside LOCAL's default Starlight) and the owner's answers. Restyle
@@ -315,7 +315,7 @@ Rollback: revert the phase's merge.
   log, and search still opens and finds a page.
 - `queue check` and `index check` pass.
 
-**Completion log** — _status: ⬜ not started_
+**Completion log** — _status: 🟡 in progress_
 
 <!-- What landed · the evidence · every decision, deviation and gotcha a later phase consumes -->
 
