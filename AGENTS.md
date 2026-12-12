@@ -43,6 +43,7 @@ npm run build      # astro build into dist/, with the Pagefind index
 npm run preview    # serve dist/ locally
 npm run encrypt    # encrypt new files in public/enc
 npx tsc --noEmit   # type check (there is no lint step)
+python3 -I scripts/review-pages.py   # page edits as a highlighted page the owner approves
 ```
 
 - ⛔ No dependency change, build or deploy unless the task asks for it. A push to `main` is a
@@ -124,5 +125,6 @@ you start.
 
 | When you… | Read |
 | --- | --- |
+| write or edit a site page (`src/content/docs/`), or draft other text published as the owner's | [.claude/rules/writing.md](.claude/rules/writing.md) |
 | author or work a plan, read or edit the queue, file, rule, archive or work a ticket (`docs/proposals/`, `docs/plans/`, `docs/bugs/`, `docs/tech-debt/`), edit `docs/tracker.json`, or see a `CW-<n>` id | [.claude/rules/planning.md](.claude/rules/planning.md) |
 | run a tracker verb: "queue up", `plan check`, `plan approve`, `decision add`, `rule` and `list`, `ticket id next`, `new`, `plan`, `rule`, `archive`, `migrate`, `outcome` and `record`, `tracker tag add`, `generate` and `check`, `queue check`, `ready`, `hold`, `lift`, `report` and `sync-tags`, `index check`, `generate` and `convert`, `delegate-phase`, `phase check` and `phase merged`, the provider verbs | [.claude/rules/tracker-verbs.md](.claude/rules/tracker-verbs.md) |
