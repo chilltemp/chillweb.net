@@ -8,7 +8,7 @@ approved:
 
 # Plan: Move the site from Nextra to Astro + Starlight (CW-1)
 
-**Status:** Phase 0 ✅ · Phase 1 ✅ · Phase 2 ✅ · Phase 3 ✅ · Phase 4 🟡 · Phase 5 ⬜
+**Status:** Phase 0 ✅ · Phase 1 ✅ · Phase 2 ✅ · Phase 3 ✅ · Phase 4 ✅ · Phase 5 ⬜
 
 Requirements: [the CW-1 proposal](../proposals/astro-starlight-migration.md). Rebuild the site on
 Astro + Starlight with every page, image and URL kept, bring every dependency current (the held
@@ -379,8 +379,8 @@ with its H1: `/`, `/homepage`, `/homepage/common`, `/homepage/custom_themes`,
 `/homepage/external_ip`, `/homepage/favorites_bar`, `/homepage/round_ms`,
 `/homepage/sanitize_button`, `/homepage/syncthing_widgets`, `/homepage/using_markdown`,
 `/mac/dvd`, `/nextjs`, `/nextjs/encrypted_git_files`, `/nextjs/favicon`, `/scanner`,
-`/uptime_kuma`, `/uptime_kuma/iframe_support`. Phase 4 changes the three `/nextjs` rows to
-redirects (D3).
+`/uptime_kuma`, `/uptime_kuma/iframe_support`. **Since Phase 4** (D3), the three `/nextjs` rows
+redirect to `/site`, `/site/encrypted_git_files` and `/site/favicon`, which take their place.
 
 **Evidence:**
 
@@ -514,7 +514,58 @@ history; the rewritten pages build and render; each old `/nextjs/…` path redir
 in `npm run preview`; the sidebar's "This site" group lists the three pages and each link opens
 its page, with no NEXT.js group left; `index check` passes.
 
-**Completion log** — _status: 🟡 in progress_
+**Completion log** — _status: ✅ done_
+
+Done 2026-12-11 (ATR-755) on `cw-1-p4`, off `dev`. Every doc describes the Astro site, and the
+site's own notes are at `/site/`, with the old `/nextjs/…` paths redirecting.
+
+- **README:** the `create-next-app` boilerplate is gone; it now covers what the site is, the
+  commands (with Node's minimum and `npx tsc --noEmit`), pages and the sidebar, encrypted files,
+  search, the deploy (`vercel.json`, the redirects, `dev` → `main`), and keeps the Gitleaks hook
+  section word for word.
+- **`AGENTS.md`:** "The site" and "Commands" rewritten for Astro + Starlight (pages under
+  `src/content/docs/`, `astro.config.mjs`'s sidebar, `Head.astro`, Starlight's search,
+  `npm run preview`, the type check in place of `npm run lint`); "Pinned for Nextra" dropped; a
+  **Redirects** bullet says the `/nextjs/*` redirects live in both `astro.config.mjs` and
+  `vercel.json`. The Deploy bullet says `main` keeps the Nextra site until the first release.
+- **Other docs:** `.claude/rules/`, `CLAUDE.md` and `docs/` checked: their only Next or Nextra
+  mentions are history (this plan, the CW-1 and CW-3 proposals, the index's description of this
+  plan), left as they are.
+- **D3:** `git mv src/content/docs/nextjs src/content/docs/site` as a pure rename (3 files, 0
+  lines), then the pages rewritten: `index.mdx` is "This site" (Astro, Starlight, Vercel; pages,
+  search, encrypted files, favicons; the commands), `favicon.mdx` shows Starlight's `favicon` and
+  `head` config, and `encrypted_git_files.mdx` gains how the key is found, what `.gitignore`
+  keeps out, how Astro serves `/enc/` and imports the logo, and how to add a file. The two
+  scripts it quotes still match `encrypt-files.sh` and `decrypt-files.sh`. Links between the
+  three pages are root-relative (`/site/…`): from the bare `/site`, `./favicon` would resolve to
+  `/favicon`.
+- **Redirects:** `astro.config.mjs` `redirects` for `/nextjs`, `/nextjs/encrypted_git_files` and
+  `/nextjs/favicon` (meta-refresh pages, `noindex`, canonical to the new page), and the same three
+  in `vercel.json` `redirects` (308s on Vercel; `permanent` defaults to true). `vercel.json`
+  checked against `https://openapi.vercel.sh/vercel.json`: no unknown key, and each redirect has
+  the required `source` and `destination`.
+- **Sidebar:** the NEXT.js group is replaced by `{ label: 'This site', items: [{ autogenerate:
+  { directory: 'site' } }] }`, placed between `scanner` and Uptime Kuma to keep the folders'
+  alphabetical order.
+- **URL list:** Phase 2's three `/nextjs` rows now redirect (noted in Phase 2's log); the list
+  Phase 5 checks is the 14 kept paths, `/site`, `/site/encrypted_git_files` and `/site/favicon`,
+  plus the three redirects.
+
+**Evidence:**
+
+- `npm ci` decrypts the 8 `public/enc/*.enc` (shown only as ignored). `npm run build`:
+  `18 page(s) built`, the three `/nextjs/…/index.html` redirect pages written, `[starlight:pagefind]
+  Found 21 HTML files` with the index's `page_count` 17 (the redirect pages aren't indexed), no
+  warning. `npx tsc --noEmit` passes (after a build, which generates `.astro/` types).
+- `.tmp/cw-1-p4/check-urls.sh` against `npm run preview`: the 17 paths 200 with their H1s; each
+  `/nextjs…` path serves a `0;url=/site…` refresh to a target that 200s; the home page's sidebar has
+  no `NEXT.js`, and its groups are Homepage, Mac, This site, Uptime Kuma, with This site listing
+  `/site`, `/site/encrypted_git_files` and `/site/favicon`; every root-relative `href`/`src` on the
+  17 pages (47 distinct) 200: `fail=0`.
+- In a browser on the preview, `/nextjs/favicon` lands on `/site/favicon`; screenshot of `/site`
+  with the sidebar, in the worker's worktree, `.tmp/cw-1-p4/site-index.png`.
+- `grep -rniE "next\.?js|nextra|build-search-index"` outside `node_modules`, `dist` and `.tmp`:
+  only history (as above) and the `/nextjs` redirect paths. `index check`: pass.
 
 ## Phase 5 — Release-ready on `dev`
 
