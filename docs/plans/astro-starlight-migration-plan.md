@@ -8,7 +8,7 @@ approved:
 
 # Plan: Move the site from Nextra to Astro + Starlight (CW-1)
 
-**Status:** Phase 0 ✅ · Phase 1 ✅ · Phase 2 ✅ · Phase 3 ⏸ · Phase 4 ⬜ · Phase 5 ⬜
+**Status:** Phase 0 ✅ · Phase 1 ✅ · Phase 2 ✅ · Phase 3 ✅ · Phase 4 ⬜ · Phase 5 ⬜
 
 Requirements: [the CW-1 proposal](../proposals/astro-starlight-migration.md). Rebuild the site on
 Astro + Starlight with every page, image and URL kept, bring every dependency current (the held
@@ -431,11 +431,12 @@ redirects (D3).
 the owner has ruled on what remains; `npm run lint` (if kept) passes; the build and the Phase 2 URL
 list still pass; `vercel.json` is valid against Vercel's schema and names the Astro framework.
 
-**Completion log** — _status: ⏸ paused_
+**Completion log** — _status: ✅ done_
 
 Worked 2026-12-11 (ATR-751) on `cw-1-p3`, off `dev`. Every dependency is at its latest release and
-`vercel.json` builds `dev` as Astro (D7). The one criterion not met is `npm audit`: the 6 `css-what`
-advisories Phase 0 found remain, so the phase stops on D8, as its Build says.
+`vercel.json` builds `dev` as Astro (D7). The 6 `css-what` advisories Phase 0 found remain; the
+phase paused on D8, and the owner ruled A: accept them, no override. Closed 2026-12-11 (ATR-752)
+after re-running the checks below on that ruling.
 
 - **Bumped** (npm registry, 2026-12-11): `astro` 7.5.0 → 7.5.1 and `@astrojs/starlight` 0.43.2 →
   0.43.3 (pinned exact, as Phase 1 did); `@vercel/analytics` 2.0.1 (already latest); `sharp`
@@ -480,7 +481,11 @@ advisories Phase 0 found remain, so the phase stops on D8, as its Build says.
   must opt into (`astro/dist/assets/svg/svgo.js`, a dynamic `import("svgo")`), and this site's
   config doesn't: the build never runs it. A throwaway test, reverted, of `"overrides":
   { "css-what": "8.1.0" }`: `npm audit` 0 vulnerabilities, and `svgo`'s `optimize` runs on the
-  logo with `css-what` 8.1.0. Which to take is the owner's (D8).
+  logo with `css-what` 8.1.0. The owner ruled D8 A: accepted, no override.
+- **Re-run on closing (ATR-752):** `npm outdated` empty (exit 0); `npm audit` the same 6 moderate
+  (`css-what`, `css-select`, `svgo`, `astro`, `@astrojs/mdx`, `@astrojs/starlight`: the one
+  `css-what` chain), as ruled; `npx tsc --noEmit` passes; `npm run build` `18 page(s) built`;
+  `check-urls.sh` against `astro preview`: `pages=17 distinct_links=47 fail=0`.
 
 ## Phase 4 — Docs
 
