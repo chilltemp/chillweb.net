@@ -8,7 +8,7 @@ approved:
 
 # Plan: Restyle the Starlight site to the old green, dark-only look (CW-3)
 
-**Status:** Phase 0 ✅ · Phase 1 ✅ · Phase 2 🟡
+**Status:** Phase 0 ✅ · Phase 1 ✅ · Phase 2 ✅
 
 Requirements: [the CW-3 proposal](../proposals/starlight-theming.md), with its 2026-12-11 visual
 comparison (PROD's Nextra site beside LOCAL's default Starlight) and the owner's answers. Restyle
@@ -315,9 +315,62 @@ Rollback: revert the phase's merge.
   log, and search still opens and finds a page.
 - `queue check` and `index check` pass.
 
-**Completion log** — _status: 🟡 in progress_
+**Completion log** — _status: ✅ done_
 
-<!-- What landed · the evidence · every decision, deviation and gotcha a later phase consumes -->
+- **Landed:** `sidebar: { label: "Overview" }` on `homepage/`, `site/` and `uptime_kuma/index.mdx`;
+  `tableOfContents: false` on the six headingless pages (re-checked with `grep -cE '^#{2,3} '`:
+  still exactly those six at 0); `editLink.baseUrl` `…/edit/dev/` in `astro.config.mjs`, no
+  `lastUpdated` key; a `lastUpdated:` date on all 17 pages (table below); a "Page frontmatter"
+  bullet in AGENTS.md's "The site" (date rule, TOC rule, Overview label); the proposal
+  `status: fixed`, the queue row ✅ and the index line.
+- **Seeded dates.** Each page's `git log --follow` on `dev`, diffs read newest first. Skipped as
+  formatting-only: `a09e627` (H1 → `title`, `filename=` → `title=`, GitHub alerts → asides,
+  sanitize_button's marker syntax, Nextra-only frontmatter dropped; word-diffed, no prose change),
+  the 100 % renames `fef7e49`, `0b511a7` and `2829025` (`syncthing_widgits` → `syncthing_widgets`,
+  0 lines). Author and committer dates agree on every source commit.
+
+  | Page | lastUpdated | From |
+  | --- | --- | --- |
+  | `index` | 2025-10-20 | `66c1a5d` scanner (intro reworded) |
+  | `homepage/index` | 2025-06-30 | `f89f0d5` images, nextjs notes (sentence added) |
+  | `homepage/common` | 2025-06-26 | `af21489` homepage docs (created) |
+  | `homepage/custom_themes` | 2025-06-29 | `ade88d5` homepage theme (created) |
+  | `homepage/external_ip` | 2025-06-26 | `6ec963a` homepage details (created) |
+  | `homepage/favorites_bar` | 2025-06-29 | `ade88d5` homepage theme (code changed) |
+  | `homepage/round_ms` | 2025-06-26 | `6ec963a` homepage details (created) |
+  | `homepage/sanitize_button` | 2025-06-29 | `ade88d5` homepage theme (CSS block added) |
+  | `homepage/syncthing_widgets` | 2025-06-26 | `a1e6598` attribution (sentences added) |
+  | `homepage/using_markdown` | 2025-12-04 | `6f6e19f` updates (wording) |
+  | `mac/dvd` | 2025-10-20 | `66c1a5d` scanner (created) |
+  | `scanner/index` | 2025-10-20 | `66c1a5d` scanner (created) |
+  | `site/index` | 2026-12-11 | `ca19657` CW-1 Phase 4 (rewritten for Astro) |
+  | `site/encrypted_git_files` | 2026-12-11 | `ca19657` CW-1 Phase 4 (four bullets added) |
+  | `site/favicon` | 2026-12-11 | `ca19657` CW-1 Phase 4 (paragraph and code added) |
+  | `uptime_kuma/index` | 2025-06-30 | `f89f0d5` images, nextjs notes (created) |
+  | `uptime_kuma/iframe_support` | 2025-06-26 | `af21489` homepage docs (wording, caution) |
+
+- **Checks:** `npm ci` (lockfile unchanged), `npm run build`: 18 pages, Pagefind 21 HTML files,
+  the same as before the phase. `npx tsc --noEmit`: 0. `astro preview` on :4332 served every page.
+- **Built HTML** (`.tmp/cw-3-p2/scripts/check-dist.sh`, output `dist-full.txt`): every page's
+  `<time datetime>` is its table date, its edit link is `…/edit/dev/src/content/docs/<path>.mdx`,
+  and `starlight-toc` / `mobile-starlight-toc` are absent on exactly the six pages. A
+  `git clone --depth 1` of `cw-3-p2` (one commit), built locally: `dist-depth1.txt` identical.
+- **Browser sweep** (`.tmp/cw-3-p2/scripts/sweep.sh`, `sweep.log`): at 1440 and 390 px the
+  sidebar's current entry reads "Homepage › Overview" on `/homepage` (and "This site › Overview",
+  "Uptime Kuma › Overview" in the sidebar); "On this page" absent on `/`, `/homepage`,
+  `/homepage/common`, present on `/scanner`, `/site/encrypted_git_files`, `/mac/dvd`; "Last
+  updated" and "Edit page" at each page's foot. Search: ⌘K, "syncthing" → `/homepage/syncthing_widgets`
+  first (`local_search-1440.png`).
+- **Screenshots** (`.tmp/cw-3-p2/`): `local_<page>-{1440,390}.png` beside
+  `prod_<page>-{1440,390}.png` for `_`, `homepage`, `homepage_common`, `scanner`,
+  `site_encrypted_git_files` (PROD `/nextjs/…`), `mac_dvd`.
+- **Differences from PROD, by design:** PROD's "Edit this page" sits in its right column and
+  "Question? Give us feedback" has no equivalent; LOCAL's edit link and date sit at the page foot,
+  Starlight's place. PROD's dates came from Nextra's git timestamps (home showed 2025-06-26);
+  LOCAL's are the seeded content dates. The mobile menu button stays Starlight's light circle
+  (Phase 1's call), unchanged.
+- **Gotcha:** a fresh worktree has no `node_modules`; `npm ci` runs the decrypt `postinstall`
+  from the copied `.env.local`.
 
 ## Decisions
 

@@ -1,7 +1,7 @@
 ---
 id: CW-3
 type: proposal
-status: open
+status: fixed
 plan: docs/plans/starlight-theming-plan.md
 description: "**CW-3.** Read before restyling the Starlight site: logo contrast, starting dark, colours and accents"
 ---
