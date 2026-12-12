@@ -13,9 +13,9 @@
 # testing
 /coverage
 
-# next.js
-/.next/
-/out/
+# astro
+dist/
+.astro/
 
 # production
 /build
@@ -38,11 +38,15 @@ yarn-error.log*
 
 # typescript
 *.tsbuildinfo
-next-env.d.ts
 
-_pagefind/
 .env*.local
 
 # files that should be encrypted in git
 /public/enc/*
 !/public/enc/*.enc
+
+# scratch for agents and the tracker skills
+.tmp/
+
+# owner-local talk material, not yet published (CW-2)
+/presentations/

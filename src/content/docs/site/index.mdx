@@ -1,0 +1,22 @@
+---
+title: "This site"
+sidebar:
+  label: "Overview"
+tableOfContents: false
+lastUpdated: 2026-12-12
+---
+
+This site uses [Astro](https://astro.build/) with the [Starlight](https://starlight.astro.build/) theme, and runs on [Vercel](https://vercel.com/).  It used to be Next.js and Nextra, so the old `/nextjs/` links redirect here.
+
+* Pages are MDX files in `src/content/docs/`.  The file path is also the URL.
+* Search is built in to Starlight.  There's nothing extra to run.
+* [Encrypted files in git](/site/encrypted_git_files) -- For images that I can't include in a public repo.
+* [favicon](/site/favicon)
+
+```sh
+npm install        # also decrypts public/enc (needs IMAGE_ENC_KEY)
+npm run dev        # local dev server
+npm run build      # build to dist/, with the search index
+npm run preview    # serve dist/ locally
+npm run encrypt    # encrypt new files in public/enc
+```

@@ -1,0 +1,28 @@
+---
+title: "favicon"
+tableOfContents: false
+lastUpdated: 2026-12-12
+---
+
+Used https://realfavicongenerator.net/ to generate all the appropriate files.
+
+The files are in `public/enc/`, [encrypted](/site/encrypted_git_files) like the logo.  Starlight has a `favicon` option for the SVG.  Everything else goes in `head`.
+
+```js title="astro.config.mjs"
+starlight({
+  favicon: '/enc/favicon.svg',
+  head: [
+    {
+      tag: 'link',
+      attrs: { rel: 'icon', type: 'image/png', href: '/enc/favicon-96x96.png', sizes: '96x96' },
+    },
+    { tag: 'link', attrs: { rel: 'shortcut icon', href: '/enc/favicon.ico' } },
+    {
+      tag: 'link',
+      attrs: { rel: 'apple-touch-icon', sizes: '180x180', href: '/enc/apple-touch-icon.png' },
+    },
+    { tag: 'meta', attrs: { name: 'apple-mobile-web-app-title', content: 'chillweb.net' } },
+    { tag: 'link', attrs: { rel: 'manifest', href: '/enc/site.webmanifest' } },
+  ],
+}),
+```
