@@ -8,7 +8,7 @@ approved:
 
 # Plan: Move the site from Nextra to Astro + Starlight (CW-1)
 
-**Status:** Phase 0 ✅ · Phase 1 ✅ · Phase 2 ✅ · Phase 3 ✅ · Phase 4 ✅ · Phase 5 🟡
+**Status:** Phase 0 ✅ · Phase 1 ✅ · Phase 2 ✅ · Phase 3 ✅ · Phase 4 ✅ · Phase 5 ✅
 
 Requirements: [the CW-1 proposal](../proposals/astro-starlight-migration.md). Rebuild the site on
 Astro + Starlight with every page, image and URL kept, bring every dependency current (the held
@@ -591,7 +591,56 @@ links, the redirects, search, the encrypted images and the Analytics script; `de
 Nextra file or package; `npm audit` clean, or as the owner ruled in Phase 3; `vercel.json` names
 the Astro framework; the proposal is `status: fixed`.
 
-**Completion log** — _status: 🟡 in progress_
+**Completion log** — _status: ✅ done_
+
+Done 2026-12-11 (ATR-756) on `cw-1-p5`, off `dev`. `dev` holds the complete converted site,
+configured to build as Astro on Vercel and checked locally end to end; CW-1 is closed. Nothing
+pushed or deployed: the release is the owner's `dev` → `main` pull request
+([Release notes for the owner](#release-notes-for-the-owner)).
+
+- **`vercel.json`** (D7, as Phases 3 and 4 committed it), unchanged: `"framework": "astro"`,
+  `"buildCommand": "npm run build"`, `"outputDirectory": "dist"`, `"trailingSlash": false`, and
+  the three `/nextjs/*` → `/site/*` `redirects`, with the `$schema` line.
+- **Closed CW-1:** the proposal's frontmatter is `status: fixed`; `index generate` (up to date, no
+  ticket sections to change); the docs index lists the plan as Done and the proposal as fixed;
+  the status line and the queue row are ✅. CW-2's and CW-3's Notes still read "Blocked: CW-1",
+  left to the Director or the owner once this merges (a worker updates only its own row).
+
+**Evidence** (scripts and output in the worker's worktree, `.tmp/cw-1-p5/`):
+
+- Clean install: `npm ci` decrypts the 8 `public/enc/*.enc`. `npm run build`: `18 page(s) built`,
+  `[starlight:pagefind] Found 21 HTML files`, 15 images optimised to `/_astro/*.webp`, sitemap
+  written; no warning or error (`grep -iE "warn|error"` on the build output: nothing).
+- `npm run preview -- --port 4335` with `check.sh` (`check.log`), `fail=0`:
+  - **URL list:** the 17 paths (`/`, the 9 `/homepage…`, `/mac/dvd`, `/scanner`, `/site`,
+    `/site/encrypted_git_files`, `/site/favicon`, `/uptime_kuma`, `/uptime_kuma/iframe_support`)
+    each 200 with its H1.
+  - **Redirects:** `/nextjs`, `/nextjs/encrypted_git_files` and `/nextjs/favicon` each serve a
+    refresh to their `/site…` page, which 200s; in a browser, `/nextjs/favicon` lands on
+    `/site/favicon`. A trailing slash 404s in the preview, as G8 found.
+  - **Internal links:** every root-relative `href`/`src` on the 17 pages, 47 distinct (sidebar,
+    page links, `/_astro/` images and scripts, `/enc/` icons), 200; the four relative `./common`
+    links (`external_ip`, `favorites_bar`, `sanitize_button`, `using_markdown`) resolve to
+    `/homepage/common`.
+  - **Encrypted files and logo:** the 8 `/enc/*` files 200 with their types (`image/svg+xml`,
+    `image/x-icon`, `image/png`, `application/manifest+json`); the header logo is
+    `/_astro/code.L_5ahX8g.svg`, imported from the decrypted `code.svg`. In a browser, every image
+    on `/homepage/syncthing_widgets` (logo and page image) loads (`naturalWidth > 0`).
+  - **Analytics:** all 17 pages carry `<vercel-analytics>` and the `@vercel/analytics` 2.0.1 module
+    script inside `<head>`.
+- **Search** in the browser on the preview (Pagefind API): "3D printing" → `/`; "replaceAllText" →
+  `external_ip`, `sanitize_button`, `common`; "makehybrid" → `/mac/dvd`; "realfavicongenerator" →
+  `/site/favicon`; "scanbd" → `/scanner`; "sub_filter_once" → `/uptime_kuma/iframe_support`;
+  "IMAGE_ENC_KEY" → `/site/encrypted_git_files`, `/site`. Through Starlight's search dialog,
+  "scanbd" lists `/scanner` and two of its headings, with no trailing slash
+  (`search-dialog.png`).
+- **No Next or Nextra:** no tracked Next or Nextra file (`git ls-files`); `npm ls next nextra`
+  empty; the lockfile's only `next` text is `@vercel/analytics`'s optional peer. `git grep` for
+  Next.js, Nextra or `build-search-index` finds only history (this plan, the proposals, the
+  index, `site/index.mdx`'s "until December 2026" line, code comments) and the `/nextjs`
+  redirect paths.
+- **`npm audit`:** the same 6 moderate `css-what` advisories, accepted by D8 (A).
+- `npx tsc --noEmit` passes; `index check` and `queue check` pass.
 
 ## Release notes for the owner
 
