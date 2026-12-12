@@ -14,6 +14,7 @@ archived or re-scoped. The Bugs and Tech Debt sections are generated from ticket
 ## Plans
 
 - [astro-starlight-migration-plan](plans/astro-starlight-migration-plan.md) · Done — **CW-1.** The phased move from Nextra to Astro + Starlight, and the release notes for its first deploy. Read before changing the build, the dependencies or the deploy.
+- [starlight-theming-plan](plans/starlight-theming-plan.md) · Phase 0 ⬜ — **CW-3.** The phased restyle of the Starlight site: old greens, dark only, logo tint, page chrome. Read before changing the site's look or `custom.css`.
 
 ## Proposals
 
