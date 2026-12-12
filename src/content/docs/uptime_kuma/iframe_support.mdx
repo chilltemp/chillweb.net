@@ -2,10 +2,10 @@
 title: "Status in an iFrame"
 sidebar:
   label: "iFrame Support"
-lastUpdated: 2025-06-26
+lastUpdated: 2026-12-12
 ---
 
-Uptime Kuma doesn't want to run in an iFrame.  But many people want Status Pages embedded else ware.
+Uptime Kuma doesn't want to run in an iFrame.  But many people want Status Pages embedded elsewhere.
 
 ## Disable iFrame Blocking
 Add this environment variable
@@ -17,10 +17,10 @@ By default, Uptime Kuma is not allowed in iframe if the domain name is not the s
 :::
 
 ## iFrame specific css
-Uptime Kuma supports custom css but not custom javascript on Status Pages.  Since I'm already using nginx to serve all my internal services via https.  I can also ise Nginx to do simple string replacement of the content it proxies.  
+Uptime Kuma supports custom css but not custom javascript on Status Pages.  Since I'm already using nginx to serve all my internal services via https.  I can also use Nginx to do simple string replacement of the content it proxies.  
 
 ### nginx config
-This injects a tiny script at the bottom of the page.  The script adds the class `in-frame` to the body if the page is in an iFrame.
+This injects a tiny script at the bottom of the page.  The script adds the class `in-iframe` to the body if the page is in an iFrame.
 
 * Add a Custom Location for `/status/` (both slashes are required)
 * Scheme, IP, & port should all be the same as the Details tab

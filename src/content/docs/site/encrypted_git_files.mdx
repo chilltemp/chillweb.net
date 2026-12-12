@@ -1,6 +1,6 @@
 ---
 title: "Encrypted files in git"
-lastUpdated: 2026-12-11
+lastUpdated: 2026-12-12
 ---
 
 I needed a way to secure files in git, while making them available for the build.  This technique is intended to secure secrets such as certificates and other files that don't fit in environment variables.
@@ -16,16 +16,22 @@ I'm currently only using this for images that will be on my public site.  Strang
   }
 ```
 
-- The key comes from the `IMAGE_ENC_KEY` environment variable, else from `.env.local` (gitignored).
-  On Vercel it's a project environment variable.
-- `npm install` runs `postinstall`, which decrypts each `public/enc/*.enc` beside itself. Only the
-  `.enc` files are committed; `.gitignore` keeps the decrypted ones out (`/public/enc/*` with
-  `!/public/enc/*.enc`).
-- Astro serves `public/` as is, so a decrypted file is at `/enc/<name>` (the favicons). The logo is
-  imported instead (`logo: { src: './public/enc/code.svg' }` in `astro.config.mjs`), so the build
-  itself needs the decrypted file: install before you build.
-- To add a file, put it in `public/enc/` and run `npm run encrypt`. It re-encrypts every
-  decrypted file there (each with a new salt), so commit only the new `.enc` and `git restore` the others.
+Put the key in `.env.local` as `IMAGE_ENC_KEY`.  On Vercel it's a project environment variable.
+
+`npm install` decrypts everything in `public/enc/`.  Do this before the build, because the logo is imported from there.
+
+Only commit the `.enc` files.  This keeps the decrypted ones out of git:
+```text title=".gitignore"
+/public/enc/*
+!/public/enc/*.enc
+```
+
+To add a file:
+1. Put it in `public/enc/`
+2. `npm run encrypt`
+3. Commit the new `.enc` file
+
+WARNING: This re-encrypts everything in the folder, not just the new file!  Use `git restore` on the others.
 
 ## The Code
 ```sh title="encrypt-files.sh" 

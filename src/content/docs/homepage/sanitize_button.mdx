@@ -1,9 +1,9 @@
 ---
 title: "Sanitize Button"
-lastUpdated: 2025-06-29
+lastUpdated: 2026-12-12
 ---
 
-Add a button to the page (bottom right) so that you can quickly sanitize domain names, IP addresses, etc.  Allowing you to publish screen shots without reveling too many details of your network.
+Add a button to the page (bottom right) so that you can quickly sanitize domain names, IP addresses, etc.  Allowing you to publish screen shots without revealing too many details of your network.
 
 Replacement slugs have been updated to `192.0.2.0` and `example.com` as per RFC [5737](https://www.rfc-editor.org/rfc/rfc5737) & [2606](https://www.rfc-editor.org/rfc/rfc2606.html)
 
@@ -36,7 +36,7 @@ function sanitizeIdentifiers(options) {
 }
 
 function initSanitizeButton(options) {
-  // Adds a button to the bottom right pf the page
+  // Adds a button to the bottom right of the page
   const button = document.createElement('button');
   button.innerHTML = 'sanitize';
   button.className = 'w-24 rounded-md m-1 bg-theme-300/20 dark:bg-white/10 text-theme-700 dark:text-theme-200 cursor-pointer';
@@ -67,7 +67,7 @@ initSanitizeButton([
 Replace `your-domain-here\.example` with your domain name, using regex escapes (`.` becomes `\.`).
 
 ```css title="custom.css"
-/* sanitize button messes with it's neighbors alignment */
+/* sanitize button messes with its neighbor's alignment */
 #theme {  
     align-self: center;
 }

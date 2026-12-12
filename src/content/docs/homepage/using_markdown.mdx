@@ -2,7 +2,7 @@
 title: "Markdown in Homepage"
 sidebar:
   label: "Using Markdown"
-lastUpdated: 2025-12-04
+lastUpdated: 2026-12-12
 ---
 
 This adds markdown support for Service Descriptions and Greeting Widgets. You can add other sections by editing the parameters sent to `applyMarkdown()` in the MAIN section.
@@ -15,7 +15,7 @@ This adds markdown support for Service Descriptions and Greeting Widgets. You ca
         href: https://syncthing.hairball.******.net
         icon: https://cdn.jsdelivr.net/gh/selfhst/icons/svg/syncthing.svg
         # container: UptimeKuma
-        siteMonitor: http://192111.111.111.111:8384
+        siteMonitor: http://111.111.111.111:8384
         description: |-
           Sync /appdata/homepage
           https://syncthing.hairball.******.net
@@ -184,7 +184,7 @@ runNowAndTabClick(function () {
   }
 
   /* Right align status image badges in markdown
-    * The [text] must contain the work "badge"
+    * The [text] must contain the word "badge"
     * i.e. ![status badge](https://badge-maker.something/api/badge/1/status)
     */
   img[alt~="badge"] {

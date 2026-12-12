@@ -1,14 +1,12 @@
 ---
 title: "favicon"
 tableOfContents: false
-lastUpdated: 2026-12-11
+lastUpdated: 2026-12-12
 ---
 
 Used https://realfavicongenerator.net/ to generate all the appropriate files.
 
-They live in `public/enc/`, encrypted like the logo
-([Encrypted files in git](/site/encrypted_git_files)), and are served from `/enc/` once decrypted.
-Starlight's `favicon` option takes the SVG; the rest go in its `head` option:
+The files are in `public/enc/`, [encrypted](/site/encrypted_git_files) like the logo.  Starlight has a `favicon` option for the SVG.  Everything else goes in `head`.
 
 ```js title="astro.config.mjs"
 starlight({

@@ -1,6 +1,6 @@
 ---
 title: "ScanSnap s1500"
-lastUpdated: 2025-10-20
+lastUpdated: 2026-12-12
 ---
 
 ![scanner photo](./img/scanner.jpeg)
@@ -153,11 +153,11 @@ bash <(curl -sL https://github.com/node-red/linux-installers/releases/latest/dow
 
 ### Plugins
 1. Hamburger menu
-2. Manage pallette
+2. Manage palette
 3. Install `@flowfuse/node-red-dashboard`
 
 ### Flows
-Blow are screenshots of the Flow diagrams.  The latest code is on [github](https://github.com/chilltemp/scanner-control-nodered).
+Below are screenshots of the Flow diagrams.  The latest code is on [github](https://github.com/chilltemp/scanner-control-nodered).
 
 ![settings flow diagram](./img/settings-flow.png)
 ![scan button flow diagram](./img/button-flow.png)
@@ -169,7 +169,7 @@ Customize the original trigger script and make a wrapper for the per-page script
 we can send notifications to nodered.  This provides onscreen feedback.
 
 ### Custom trigger script
-```sh title="/etc/scanbd/scripts/scan.s"
+```sh title="/etc/scanbd/scripts/scan.sh"
 #!/bin/sh
 
 # trigger node-red scan

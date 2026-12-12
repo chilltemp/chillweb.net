@@ -2,7 +2,7 @@
 title: "Custom Theme Switcher"
 sidebar:
   label: "Custom Themes"
-lastUpdated: 2025-06-29
+lastUpdated: 2026-12-12
 ---
 
 Allows you to create your own set of css based themes.
@@ -12,7 +12,7 @@ Allows you to create your own set of css based themes.
 | ![homepage sanitize sample](./img/theme-dropdown1.png) | ![homepage sanitize sample](./img/theme-dropdown2.png) |
 |:--:|:--:| 
 
-```javascript title="custom.js"
+```css title="custom.css"
 #page_wrapper.xtheme-winter-trees {
     --cch-background-image: url('https://images.unsplash.com/photo-1517582082532-16a092d47074?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');
     --cch-card-border-color: rgb(52 194 48 / 35%);   
@@ -196,4 +196,4 @@ initCustomThemes([
 | `color` | Built in color to apply https://gethomepage.dev/configs/settings/#color |
 
 ### `settings.yaml` cautions
-This script may not work consistently if you set the same values in js/css as in `setting.yaml`.  It's best to avoid setting `theme`, `color`, or `background` if you want to manage them the custom theme script.
+This script may not work consistently if you set the same values in js/css as in `settings.yaml`.  It's best to avoid setting `theme`, `color`, or `background` if you want to manage them with the custom theme script.
