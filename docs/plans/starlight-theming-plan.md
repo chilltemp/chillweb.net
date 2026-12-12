@@ -8,7 +8,7 @@ approved:
 
 # Plan: Restyle the Starlight site to the old green, dark-only look (CW-3)
 
-**Status:** Phase 0 ⬜ · Phase 1 ⬜ · Phase 2 ⬜
+**Status:** Phase 0 ✅ · Phase 1 ⬜ · Phase 2 ⬜
 
 Requirements: [the CW-3 proposal](../proposals/starlight-theming.md), with its 2026-12-11 visual
 comparison (PROD's Nextra site beside LOCAL's default Starlight) and the owner's answers. Restyle
@@ -114,13 +114,79 @@ the working form.
 but this plan and the queue row; each dependent phase's **Provisional** marker removed or the phase
 rewritten.
 
-**Completion log** — _status: ⬜ not started_
+**Completion log** — _status: ✅ done_
 
-<!-- What landed · the evidence · every decision, deviation and gotcha a later phase consumes -->
+Spike only: every scratch edit (a `custom.css`, the two overrides, `astro.config.mjs` and four
+pages' frontmatter) was reverted before the commit; what landed is this log, the plan fixes below
+and the queue row. Notes, scripts and screenshots in `.tmp/cw-3-p0/` (outside git).
+
+- **Versions:** `npm install` in the worktree, no `package.json` or lockfile change. Installed
+  `@astrojs/starlight` 0.43.3 and `astro-expressive-code` 0.44.4, as `package-lock.json` pins them
+  (Astro 7.5.1). Read: Starlight's CSS, overrides, frontmatter and configuration pages, Expressive
+  Code's style-overrides reference, and the installed source (`dist/style/props.css`,
+  `dist/components/*.astro`, `dist/utils/routing/data.js`). Vercel's git docs state no clone depth;
+  G7's route makes it moot (the build never reads git).
+- **Evidence:** `npm run build` (18 pages, Pagefind 21 files) and `npx tsc --noEmit` (0) with the
+  scratch edits; built HTML and CSS grepped; `astro preview` on :4329 swept in an Atrium browser at
+  1440 × 900 and 390 × 844 with `prefers-color-scheme: light` emulated and
+  `localStorage['starlight-theme'] = 'light'`, computed styles read with `browser eval`.
+  Screenshots: `local_{_,homepage,homepage_common,scanner,mac_dvd,site_encrypted_git_files}-{1440,390}.png`,
+  `local_homepage-390-menu.png`.
+- **G1 Colours — pass.** Dark is Starlight's unattributed `:root` block (light is
+  `:root[data-theme='light']`), so an unlayered `:root { … }` in `customCss` wins (Starlight's own
+  CSS sits in `@layer starlight.*`). Set there: `--sl-color-accent-low/-/-high`,
+  `--sl-color-white`, `--sl-color-gray-1`/`-2` (`#e4e7ec`, body text is `--sl-color-text` =
+  gray-2), `--sl-color-gray-5`/`-6` and `--sl-color-hairline-shade` (`#262626`: header and sidebar
+  borders use hairline-shade, the title band hairline = gray-6, the TOC gray-6),
+  `--sl-color-black`, `--sl-color-bg-nav`, `--sl-color-bg-sidebar` (`#111111`) and
+  `--sl-content-width: 52rem`. Measured: body, header and sidebar `rgb(17,17,17)`, text
+  `rgb(228,231,236)`, header border `rgb(38,38,38)`. Selectors: current sidebar entry
+  `.sidebar-content a[aria-current='page']` (+ `:hover`, `:focus`; Starlight paints it
+  `--sl-color-text-invert` on `--sl-color-text-accent`, so override `color` and `background-color`
+  there) → `rgb(34,197,94)` on `rgb(5,46,22)`; page title `main h1#_top` (Starlight's
+  `PageTitle`, white by default); content headings `.sl-markdown-content h2` / `h3` → emerald /
+  teal, leaving the TOC's "On this page" `h2` white and the sidebar untouched.
+- **G2 Dark only — pass.** `ThemeProvider.astro` = one `<script is:inline>` setting
+  `document.documentElement.dataset.theme = 'dark'`; `ThemeSelect.astro` an empty file. With OS
+  light and stored `light`: `data-theme` `dark`, zero `starlight-theme-select` elements and zero
+  `select`s at 1440 and 390 px (the mobile menu's `.mobile-preferences` holds only the empty social
+  icons). No flash: the inline script is the only theme code left in `dist/` (grep for
+  `starlight-theme` and `prefers-color-scheme: light`: none), and dark is the `:root` default, so
+  the page is dark even before it runs. **Gotcha for Phase 1:** with the selector gone, the
+  header's `.social-icons::after` divider still draws a stray 1 px vertical line at the right end
+  (1440 px); hide it in `custom.css`. The mobile menu button stays Starlight's white circle (a
+  Phase 1 look call, not a hook).
+- **G3 Logo and title — pass, CSS only.** `.site-title img { filter: invert(0.5) sepia(1)
+  saturate(5) hue-rotate(175deg) }` tints the logo blue as PROD; `.site-title { color: #fff;
+  font-size: var(--sl-text-base) }` gave a white 16 px title. No `SiteTitle` override needed.
+- **G4 Code background — pass, with two notes.** `expressiveCode.styleOverrides.codeBackground:
+  '#111111'` sets `--ec-codeBg` and `--ec-frm-edBg`, but terminal frames (`bash` blocks, on
+  `/scanner`, `/site`, `/mac/dvd`) keep `--ec-frm-trmBg: #1e1e1e`: also set
+  `styleOverrides.frames.terminalBackground`. Token colours: diffing a page's `--0:` token styles
+  against a `dev` build, the only change is comments going from `#74A061` to `#6A9955`: Expressive
+  Code lifts low-contrast tokens (`minSyntaxHighlightingColorContrast`) and on `#111` dark-plus's
+  own comment colour passes unaided. So `dark-plus` is kept and comes out truer, not changed.
+- **G5 Sidebar label — pass.** `sidebar: { label: Overview }` on `homepage/index.mdx`: its entry
+  reads "Overview", the group stays "Homepage", the page `<h1>` and `<title>` stay "Homepage".
+- **G6 TOC — pass.** `tableOfContents: false` on `homepage/common` and `mac/dvd`: no
+  `starlight-toc` and no `mobile-starlight-toc` at either width. The content column takes the
+  space: 832 px (the full 52rem) without the TOC, 788 px on pages with it, at 1440 px.
+- **G7 Last updated — pass, with config `lastUpdated` left off (the default).**
+  `getLastUpdated` in `dist/utils/routing/data.js` returns a frontmatter `Date` as is and calls git
+  only when the frontmatter says `true` or has no date and the config says `true`. Measured: with
+  the config off, `lastUpdated: 2025-10-20` and `2024-03-15` render "Oct 20, 2025" and
+  "Mar 15, 2024", and pages with no date show no line; the same in a `git clone --depth 1` of
+  `dev` built locally with the same scratch edits. With the config on, the dated pages are the
+  same but undated pages show a git date, which differs between the full checkout (Dec 11, 2026)
+  and the depth-1 clone (Dec 12, 2026, the clone's one commit): so Phase 2 leaves `lastUpdated`
+  out of the config, and every page that should show a date needs one in its frontmatter.
+- **G8 Edit link — pass.** `editLink: { baseUrl: 'https://github.com/chilltemp/chillweb.net/edit/dev/' }`
+  builds `…/edit/dev/src/content/docs/index.mdx`, `…/homepage/index.mdx`,
+  `…/homepage/common.mdx`: the base plus the entry's repo path, the right file.
+- **Plan fixes:** Phase 1 step 1 gains the divider rule, step 3 the terminal background; Phase 2
+  step 3 drops the `lastUpdated` config; both **Provisional** markers removed.
 
 ## Phase 1 — Palette, logo and dark only
-
-**Provisional:** written from Phase 0's expected outcomes.
 
 **Goal:** The site looks like PROD in colour: the old greens on neutral near-black, the logo
 tinted, the title white, code blocks on the page colour, a wider column, and dark only.
@@ -128,11 +194,13 @@ tinted, the title white, code blocks on the page colour, a wider column, and dar
 **Build:**
 
 1. Add `src/styles/custom.css` with the [target values](#target-values), using the selectors
-   Phase 0 recorded, each block commented with what it restyles. Register it in
+   Phase 0 recorded, each block commented with what it restyles, plus a rule hiding the header's
+   `.social-icons::after` divider (left stray once the theme selector goes; G2). Register it in
    `astro.config.mjs` (`customCss: ['./src/styles/custom.css']`).
 2. Add `src/components/ThemeProvider.astro` (always dark) and `src/components/ThemeSelect.astro`
    (empty), and register both under `components` beside `Head`, each with a one-line comment.
-3. Set the code block background in `expressiveCode` (`styleOverrides`, per G4); keep
+3. Set the code block background in `expressiveCode`: `styleOverrides.codeBackground` and
+   `styleOverrides.frames.terminalBackground` (terminal frames ignore `codeBackground`; G4); keep
    `themes: ['dark-plus']`.
 4. Update the docs that describe the look: the README's site section, and AGENTS.md's "The site"
    bullet (which names `astro.config.mjs`'s parts and `Head.astro`) so it names `custom.css` and
@@ -158,8 +226,6 @@ Rollback: revert the phase's merge; nothing else depends on it.
 
 ## Phase 2 — Page chrome, full check and close
 
-**Provisional:** written from Phase 0's expected outcomes.
-
 **Goal:** Folder index pages read "Overview" in the sidebar, pages with no headings have no
 "On this page", every page shows its last content edit's date (from frontmatter, not git) and an
 edit link; the whole site checked against
@@ -174,9 +240,9 @@ PROD, and CW-3 closed.
    `index.mdx`, `homepage/index.mdx`, `homepage/common.mdx`, `site/index.mdx`, `site/favicon.mdx`,
    `uptime_kuma/index.mdx`. Re-check with `grep -cE '^#{2,3} '` first; a page that gained a
    heading keeps its TOC.
-3. In `astro.config.mjs`: the `lastUpdated` setting Phase 0's G7 chose, and
-   `editLink: { baseUrl: 'https://github.com/chilltemp/chillweb.net/edit/dev/' }` (as G8 settled
-   it).
+3. In `astro.config.mjs`: `editLink: { baseUrl: 'https://github.com/chilltemp/chillweb.net/edit/dev/' }`
+   (G8), and no `lastUpdated` key: off, its default, so only a frontmatter date shows and git is
+   never read (G7).
 4. **Seed each page's `lastUpdated:` date** (the owner's rule, 2026-12-11: a date changes only when
    the content changes, not the formatting). For each page, list its commits on `dev` with
    `git log --follow --format='%h %cs %s' -- <page>` and read each diff, newest first: the date is
