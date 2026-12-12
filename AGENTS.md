@@ -6,31 +6,38 @@ The core rules for every agent in this repo. They override generic defaults.
 
 - `chillweb.net` is the owner's public how-to and notes site: homelab services, Homepage widgets, Mac
   tips, this site's own build. Everything in this repo is public.
-- It is a [Nextra](https://nextra.site) 4 docs site (`nextra-theme-docs`) on Next.js 16 and React 19.
-  The pages are MDX under [src/content/](src/content/), one folder per topic (most with an
-  `index.mdx`);
-  `src/app/[[...mdxPath]]/page.tsx` renders them, and [src/app/layout.tsx](src/app/layout.tsx) holds
-  the navbar, footer, favicons and Vercel Analytics.
+- It is an [Astro](https://astro.build) site with the [Starlight](https://starlight.astro.build)
+  docs theme, built static into `dist/`. The pages are MDX under
+  [src/content/docs/](src/content/docs/), one folder per topic (most with an `index.mdx`); a
+  file's path is its URL (`homepage/common.mdx` is `/homepage/common`, no trailing slash).
+  [astro.config.mjs](astro.config.mjs) holds the Starlight config: the hand-written sidebar (one
+  line per top-level folder: a new folder needs a new line), logo, favicons, code theme and the
+  `/nextjs/*` redirects; [src/components/Head.astro](src/components/Head.astro) adds Vercel
+  Analytics to Starlight's head.
 - **Encrypted files:** licensed images and other files that may be served but not redistributed live
   in [public/enc/](public/enc/) as `*.enc`, encrypted with `IMAGE_ENC_KEY` (from the environment or
   the gitignored `.env.local`). `npm install`'s `postinstall` runs `decrypt-files.sh ./public/enc`;
-  `npm run encrypt` runs `encrypt-files.sh ./public/enc`. Only the `.enc` files are committed.
-- **Search:** [Pagefind](https://pagefind.app). `npm run build`'s `postbuild` runs
-  [build-search-index.sh](build-search-index.sh), which finds the prerendered HTML and writes the
-  index to the gitignored `public/_pagefind/`.
-- **Deploy:** Vercel builds and deploys every push to `main` (production). Work lands on `dev`
-  first; see [Branches and releases](#branches-and-releases).
-- **Pinned for Nextra:** `package.json` overrides `zod` to 4.3.6, because later zod rejects
-  `nextra-theme-docs` 4.6.1's Layout props. The move off Nextra is planned as `CW-1`.
+  `npm run encrypt` runs `encrypt-files.sh ./public/enc`. Only the `.enc` files are committed. The
+  logo is imported from the decrypted `public/enc/code.svg`, so the build needs the install first.
+- **Search:** Starlight's built-in [Pagefind](https://pagefind.app) index, written into `dist/` by
+  `npm run build`. No script or package of its own.
+- **Deploy:** Vercel builds and deploys every push to `main` (production). [vercel.json](vercel.json)
+  sets the Astro build (`npm run build` into `dist`), no trailing slash, and the redirects. `main`
+  keeps the old Nextra site until the first release after CW-1. Work lands on `dev` first; see
+  [Branches and releases](#branches-and-releases).
+- **Redirects:** every page keeps its path. The only redirects are `/nextjs/*` → `/site/*` (CW-1
+  D3), in both `astro.config.mjs` (meta-refresh pages, for the local preview) and `vercel.json`
+  (308s on Vercel): change them in both.
 
 ## Commands
 
 ```bash
 npm install        # also decrypts public/enc (needs IMAGE_ENC_KEY)
 npm run dev        # local dev server
-npm run build      # next build, then the Pagefind index
-npm run lint       # eslint
+npm run build      # astro build into dist/, with the Pagefind index
+npm run preview    # serve dist/ locally
 npm run encrypt    # encrypt new files in public/enc
+npx tsc --noEmit   # type check (there is no lint step)
 ```
 
 - ⛔ No dependency change, build or deploy unless the task asks for it. A push to `main` is a

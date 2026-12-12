@@ -1,0 +1,24 @@
+---
+title: "This site"
+---
+
+Notes on how this site is built. It's an [Astro](https://astro.build/) site using the
+[Starlight](https://starlight.astro.build/) docs theme, deployed on [Vercel](https://vercel.com/).
+Until December 2026 it ran on Next.js with Nextra; the old `/nextjs/…` pages redirect here.
+
+- **Pages** are MDX files under `src/content/docs/`. A file's path is its URL
+  (`src/content/docs/homepage/common.mdx` is `/homepage/common`), and each top-level folder is a
+  sidebar group, listed in `astro.config.mjs`.
+- **Search** is Starlight's built-in [Pagefind](https://pagefind.app/) index, made by
+  `npm run build`. Nothing extra to run.
+- **Licensed images** live in git encrypted, and are decrypted on install:
+  [Encrypted files in git](/site/encrypted_git_files).
+- **Favicons** come from a generator: [favicon](/site/favicon).
+
+```sh title="Commands"
+npm install        # also decrypts public/enc (needs IMAGE_ENC_KEY)
+npm run dev        # local dev server
+npm run build      # static build into dist/, with the search index
+npm run preview    # serve dist/ locally
+npm run encrypt    # encrypt new files in public/enc
+```

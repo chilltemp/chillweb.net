@@ -3,5 +3,10 @@
   "framework": "astro",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
-  "trailingSlash": false
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/nextjs", "destination": "/site" },
+    { "source": "/nextjs/encrypted_git_files", "destination": "/site/encrypted_git_files" },
+    { "source": "/nextjs/favicon", "destination": "/site/favicon" }
+  ]
 }
