@@ -1,8 +1,9 @@
 ---
 id: CW-1
 type: proposal
-status: open
+status: fixed
 plan: docs/plans/astro-starlight-migration-plan.md
+atr: [ATR-756]
 description: "**CW-1.** Read before changing the site's framework, its dependencies or the docs that describe the build"
 ---
 

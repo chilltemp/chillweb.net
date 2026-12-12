@@ -13,11 +13,11 @@ archived or re-scoped. The Bugs and Tech Debt sections are generated from ticket
 
 ## Plans
 
-- [astro-starlight-migration-plan](plans/astro-starlight-migration-plan.md) · Active — **CW-1.** The phased move from Nextra to Astro + Starlight. Read before working a phase of it, or before changing the build, the dependencies or the deploy.
+- [astro-starlight-migration-plan](plans/astro-starlight-migration-plan.md) · Done — **CW-1.** The phased move from Nextra to Astro + Starlight, and the release notes for its first deploy. Read before changing the build, the dependencies or the deploy.
 
 ## Proposals
 
-- [astro-starlight-migration](proposals/astro-starlight-migration.md) · Proposal (planned) — **CW-1.** Read before changing the site's framework, its dependencies or the docs that describe the build
+- [astro-starlight-migration](proposals/astro-starlight-migration.md) · Proposal (fixed) — **CW-1.** Read before changing the site's framework, its dependencies or the docs that describe the build
 - [teaching-the-agents-writeup](proposals/teaching-the-agents-writeup.md) · Proposal — **CW-2.** Read before turning the 2026-12-10 talk into a site page, or touching the presentations/ folder
 - [starlight-theming](proposals/starlight-theming.md) · Proposal — **CW-3.** Read before restyling the Starlight site: logo contrast, starting dark, colours and accents
 
