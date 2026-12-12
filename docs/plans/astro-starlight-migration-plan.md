@@ -433,6 +433,55 @@ list still pass; `vercel.json` is valid against Vercel's schema and names the As
 
 **Completion log** — _status: 🟡 in progress_
 
+Worked 2026-12-11 (ATR-751) on `cw-1-p3`, off `dev`. Every dependency is at its latest release and
+`vercel.json` builds `dev` as Astro (D7). The one criterion not met is `npm audit`: the 6 `css-what`
+advisories Phase 0 found remain, so the phase stops on D8, as its Build says.
+
+- **Bumped** (npm registry, 2026-12-11): `astro` 7.5.0 → 7.5.1 and `@astrojs/starlight` 0.43.2 →
+  0.43.3 (pinned exact, as Phase 1 did); `@vercel/analytics` 2.0.1 (already latest); `sharp`
+  ^0.35.6 (0.35.6 installed, latest); `@types/node` ^22 → ^26.6.12 (Node 26 "Lithium" is the
+  current LTS, per `nodejs.org/dist/index.json`; Vercel builds on 26.x by default, G6);
+  `typescript` ^5 → ^7.0.2 (the native compiler; the lockfile gains its 20 optional
+  `@typescript/typescript-<platform>` binaries). `npx tsc --noEmit` passes with Astro's strict
+  tsconfig on TypeScript 7.0.2.
+- **Lint: none.** `npm run lint` stays removed (Phase 1). eslint 10 can lint `.astro` files with
+  `eslint-plugin-astro` 3.2.3, but this repo's `.ts` file and TypeScript frontmatter need
+  `typescript-eslint`, whose latest (8.75.0) peers `typescript` `<6.1.0`: it can't sit beside
+  TypeScript 7, and the code to lint is three small files (`astro.config.mjs`,
+  `src/content.config.ts`, `src/components/Head.astro`). `tsc --noEmit` is the type check.
+  Phase 4's docs drop `npm run lint`.
+- **No overrides, no `pagefind` devDependency, no `postbuild`** in `package.json` (G5). `pagefind`
+  1.6.0 and `zod` 4.6.7 stay transitive only (Starlight's and Astro's), as Phase 1 found.
+- **Nothing of Next, React or Nextra left:** none of Phase 1's removed files exists (`ls` of each),
+  and `package-lock.json` has no `next`, `nextra*`, `react*`, `@types/react*`, `eslint-config-next`
+  or `eslint` entry; its only `next` text is `@vercel/analytics`'s optional `next` peer, not
+  installed.
+- **`vercel.json` (D7 B):** `"framework": "astro"`, `"buildCommand": "npm run build"`,
+  `"outputDirectory": "dist"`, `"trailingSlash": false`, with `$schema`
+  `https://openapi.vercel.sh/vercel.json` (each key is in the schema, and `astro` is in its
+  `framework` enum). Phase 4 adds the `/nextjs/*` redirects; Phase 5's Build and Phase 4's D3
+  bullet now say so. `AGENTS.md`'s DEV bullet, which said a `dev` Preview fails until
+  `vercel.json` names Astro, now says it does. Not deployed: no push.
+
+**Evidence:**
+
+- `npm outdated`: empty (exit 0). A bare `npm install` decrypts the 8 `public/enc/*.enc` (ignored;
+  `git status --ignored` shows nothing untracked). npm 11.19's `install-scripts` gate lists only
+  `fsevents` (an optional macOS watcher; nothing in the build needs its script).
+- `npm run build`: `18 page(s) built`, `[starlight:pagefind] Found 18 HTML files`, sitemap
+  written; search index `page_count` 17.
+- `npm run preview` with `.tmp/cw-1-p3/check-urls.sh`: the 17 paths of Phase 2's URL list 200
+  with their H1s, every root-relative `href`/`src` on them (47 distinct) 200, and the four
+  `./common` links resolve to `/homepage/common`, 200: `fail=0`. The head carries the
+  `@vercel/analytics` 2.0.1 script and the logo `/_astro/code.L_5ahX8g.svg`.
+- `npm audit`: 6 moderate, all `css-what` 7.0.0 (GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942,
+  GHSA-9j36-46c5-8qff) under `svgo` 4.1.0 (still its latest; it asks `css-what` ^7 and
+  `css-select` ^6) under `astro`. Astro loads `svgo` only through `svgoOptimizer`, which a config
+  must opt into (`astro/dist/assets/svg/svgo.js`, a dynamic `import("svgo")`), and this site's
+  config doesn't: the build never runs it. A throwaway test, reverted, of `"overrides":
+  { "css-what": "8.1.0" }`: `npm audit` 0 vulnerabilities, and `svgo`'s `optimize` runs on the
+  logo with `css-what` 8.1.0. Which to take is the owner's (D8).
+
 ## Phase 4 — Docs
 
 **Goal:** Every doc describes the Astro site.
