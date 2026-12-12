@@ -8,7 +8,7 @@ approved:
 
 # Plan: Move the site from Nextra to Astro + Starlight (CW-1)
 
-**Status:** Phase 0 ✅ · Phase 1 ✅ · Phase 2 ✅ · Phase 3 ⬜ · Phase 4 ⬜ · Phase 5 ⬜
+**Status:** Phase 0 ✅ · Phase 1 ✅ · Phase 2 ✅ · Phase 3 🟡 · Phase 4 ⬜ · Phase 5 ⬜
 
 Requirements: [the CW-1 proposal](../proposals/astro-starlight-migration.md). Rebuild the site on
 Astro + Starlight with every page, image and URL kept, bring every dependency current (the held
@@ -417,6 +417,10 @@ redirects (D3).
   search is Starlight's (G5).
 - Confirm against Phase 1's removal list that no Next, React or Nextra package or file is left, and
   `package-lock.json` holds none.
+- D7 (B): commit a `vercel.json` with `"framework": "astro"`, `"buildCommand": "npm run build"`,
+  `"outputDirectory": "dist"` and `"trailingSlash": false`, so a `dev` push from now on builds as
+  Astro whatever the project's preset and build overrides say (G6, G8). Phase 4 adds its
+  `/nextjs/*` redirects to it; Phase 5 only checks it.
 
 - `npm audit`: Phase 0 found 6 moderate advisories from `css-what` 7.0.0 under `astro` → `svgo`
   4.1.0 (fixed in `css-what` 8.1.0, not yet taken by `svgo`). If they remain, ⛔ add no override on
@@ -425,9 +429,9 @@ redirects (D3).
 
 **Acceptance criteria:** `npm outdated` lists nothing; `npm audit` reports 0 vulnerabilities, or
 the owner has ruled on what remains; `npm run lint` (if kept) passes; the build and the Phase 2 URL
-list still pass.
+list still pass; `vercel.json` is valid against Vercel's schema and names the Astro framework.
 
-**Completion log** — _status: ⬜ not started_
+**Completion log** — _status: 🟡 in progress_
 
 ## Phase 4 — Docs
 
@@ -444,7 +448,7 @@ list still pass.
   `nextjs/encrypted_git_files.mdx`) to a "This site" section at `/site/`, rewritten for the Astro
   setup, with a redirect from each old `/nextjs/…` path to its new one, served as G8 found: an Astro
   `redirects` entry each (a meta-refresh page, for `npm run preview`), and the matching
-  `vercel.json` `redirects` (308s on Vercel), which Phase 5's `vercel.json` carries. In
+  `vercel.json` `redirects` (308s on Vercel), added to the `vercel.json` Phase 3 committed (D7). In
   `astro.config.mjs`, the hand-written sidebar's NEXT.js group (G3) becomes
   `{ label: 'This site', items: [{ autogenerate: { directory: 'site' } }] }`: Starlight's
   autogenerate reads only the directory named, so the old entry would leave the group empty. These
@@ -465,10 +469,10 @@ checked locally end to end, ready for the owner's next release.
 
 **Build:**
 
-- Commit a `vercel.json` with `"framework": "astro"`, `"buildCommand": "npm run build"`,
-  `"outputDirectory": "dist"`, `"trailingSlash": false` and Phase 4's `/nextjs/*` redirects, so
-  `dev` builds as Astro whatever the project's preset and build overrides say (G6, G8). If D7 moved
-  it to an earlier phase, check it here and complete it.
+- Check the `vercel.json` Phase 3 committed (D7): `"framework": "astro"`, `"buildCommand": "npm run
+  build"`, `"outputDirectory": "dist"`, `"trailingSlash": false`, and Phase 4's `/nextjs/*`
+  redirects, so `dev` builds as Astro whatever the project's preset and build overrides say (G6,
+  G8).
 - Check the result locally (D5): from a clean install (`npm ci`, which decrypts `public/enc`),
   `npm run build` and `npm run preview`, covering every path in the URL list, internal links, the
   `/nextjs/*` redirects, search, the encrypted images and logo, and the Analytics script in the
