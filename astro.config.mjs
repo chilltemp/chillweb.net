@@ -5,9 +5,16 @@ import starlight from '@astrojs/starlight';
 // https://astro.build/config
 export default defineConfig({
   site: 'https://www.chillweb.net',
-  // Bare paths (/homepage/common), as the Nextra site served them.
+  // Bare paths (/homepage/common), as the old Nextra site served them.
   trailingSlash: 'never',
   build: { format: 'directory' },
+  // The site's own notes moved from /nextjs/ to /site/ (CW-1 D3). In a static build these are
+  // meta-refresh pages, for the local preview; vercel.json's redirects give real 308s on Vercel.
+  redirects: {
+    '/nextjs': '/site',
+    '/nextjs/encrypted_git_files': '/site/encrypted_git_files',
+    '/nextjs/favicon': '/site/favicon',
+  },
   integrations: [
     starlight({
       title: 'chillweb.net',
@@ -37,9 +44,9 @@ export default defineConfig({
         { label: 'home', slug: '' },
         { label: 'Homepage', items: [{ autogenerate: { directory: 'homepage' } }] },
         { label: 'Mac', items: [{ autogenerate: { directory: 'mac' } }] },
-        { label: 'NEXT.js', items: [{ autogenerate: { directory: 'nextjs' } }] },
-        // scanner sits between NEXT.js and Uptime Kuma, as on the Nextra site (alphabetical by folder).
+        // scanner sits before Uptime Kuma, as on the old Nextra site (alphabetical by folder).
         { slug: 'scanner' },
+        { label: 'This site', items: [{ autogenerate: { directory: 'site' } }] },
         { label: 'Uptime Kuma', items: [{ autogenerate: { directory: 'uptime_kuma' } }] },
       ],
     }),

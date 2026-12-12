@@ -15,6 +15,17 @@ I'm currently only using this for images that will be on my public site.  Strang
   }
 ```
 
+- The key comes from the `IMAGE_ENC_KEY` environment variable, else from `.env.local` (gitignored).
+  On Vercel it's a project environment variable.
+- `npm install` runs `postinstall`, which decrypts each `public/enc/*.enc` beside itself. Only the
+  `.enc` files are committed; `.gitignore` keeps the decrypted ones out (`/public/enc/*` with
+  `!/public/enc/*.enc`).
+- Astro serves `public/` as is, so a decrypted file is at `/enc/<name>` (the favicons). The logo is
+  imported instead (`logo: { src: './public/enc/code.svg' }` in `astro.config.mjs`), so the build
+  itself needs the decrypted file: install before you build.
+- To add a file, put it in `public/enc/` and run `npm run encrypt`. It re-encrypts every
+  decrypted file there (each with a new salt), so commit only the new `.enc` and `git restore` the others.
+
 ## The Code
 ```sh title="encrypt-files.sh" 
 #! /bin/sh
