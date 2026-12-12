@@ -13,7 +13,8 @@ The core rules for every agent in this repo. They override generic defaults.
   [astro.config.mjs](astro.config.mjs) holds the Starlight config: the hand-written sidebar (one
   line per top-level folder: a new folder needs a new line), logo, favicons, code theme and the
   `/nextjs/*` redirects; [src/components/Head.astro](src/components/Head.astro) adds Vercel
-  Analytics to Starlight's head.
+  Analytics to Starlight's head. The look is [src/styles/custom.css](src/styles/custom.css)
+  (`customCss`), dark only via `ThemeProvider.astro` and an empty `ThemeSelect.astro` there.
 - **Encrypted files:** licensed images and other files that may be served but not redistributed live
   in [public/enc/](public/enc/) as `*.enc`, encrypted with `IMAGE_ENC_KEY` (from the environment or
   the gitignored `.env.local`). `npm install`'s `postinstall` runs `decrypt-files.sh ./public/enc`;

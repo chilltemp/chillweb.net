@@ -34,10 +34,20 @@ export default defineConfig({
         { tag: 'meta', attrs: { name: 'apple-mobile-web-app-title', content: 'chillweb.net' } },
         { tag: 'link', attrs: { rel: 'manifest', href: '/enc/site.webmanifest' } },
       ],
-      expressiveCode: { themes: ['dark-plus'] },
+      // The site's colours, logo tint and column width (CW-3).
+      customCss: ['./src/styles/custom.css'],
+      expressiveCode: {
+        themes: ['dark-plus'],
+        // Code blocks on the page colour; terminal frames (bash) ignore codeBackground.
+        styleOverrides: { codeBackground: '#111111', frames: { terminalBackground: '#111111' } },
+      },
       components: {
         // Starlight's default Head, then Vercel Analytics.
         Head: './src/components/Head.astro',
+        // Always dark, whatever the OS or a stored choice says.
+        ThemeProvider: './src/components/ThemeProvider.astro',
+        // No theme selector (dark only).
+        ThemeSelect: './src/components/ThemeSelect.astro',
       },
       // A new top-level folder needs one line here.
       sidebar: [

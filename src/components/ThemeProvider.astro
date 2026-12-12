@@ -1,0 +1,8 @@
+---
+// Dark only (CW-3): replaces Starlight's ThemeProvider, which reads localStorage and the OS.
+---
+
+{/* Inline, so the theme is set before the page paints. Dark is also Starlight's :root default. */}
+<script is:inline>
+  document.documentElement.dataset.theme = 'dark';
+</script>

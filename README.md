@@ -3,7 +3,10 @@
 The source of [www.chillweb.net](https://www.chillweb.net): public how-to notes on homelab services,
 [Homepage](https://gethomepage.dev) widgets, Mac tips and this site's own build. It is an
 [Astro](https://astro.build) site with the [Starlight](https://starlight.astro.build) docs theme,
-built static and deployed on [Vercel](https://vercel.com).
+built static and deployed on [Vercel](https://vercel.com). Its look (green on near-black, dark only)
+is [`src/styles/custom.css`](src/styles/custom.css) and two small overrides in
+[`src/components/`](src/components/): `ThemeProvider.astro` pins dark, `ThemeSelect.astro` hides
+the selector.
 
 ## Commands
 
