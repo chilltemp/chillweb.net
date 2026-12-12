@@ -258,6 +258,13 @@ Rollback: revert the phase's merge; nothing else depends on it.
   not PROD's black (they read as one surface with the page). The mobile menu button stays
   Starlight's light circle (Phase 0 noted it as a look call; it matches no target value and reads
   well on `#111`), left for Phase 2's full check to revisit if the owner wants it changed.
+- **Review (codex), low, fixed:** the unconditional `:root` palette overrode Starlight's print
+  palette, so a print came out on `#111`. The colour rules (palette, headings, current entry, title
+  colour) now sit in `@media screen`; the column width, logo tint, title size and divider rule stay
+  for every medium. Re-checked: rebuilt (18 pages), `tsc` 0, the screen sweep identical
+  (`sweep2.log`); with print media emulated `/scanner` reads `body` `rgb(53,56,65)` on white and
+  headings `rgb(23,24,28)`, Starlight's print palette. **Gotcha for Phase 2:** a new colour rule in
+  `custom.css` goes inside the `@media screen` block.
 
 ## Phase 2 — Page chrome, full check and close
 

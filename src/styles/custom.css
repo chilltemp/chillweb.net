@@ -4,50 +4,59 @@
  * plain :root block; ThemeProvider.astro pins it, so there is no light block to restyle.
  */
 
-/* Palette: Tailwind's greens for the accent, one #111 for page, header and sidebar,
-   #262626 for every border, and a softer white for body text. */
+/* A wider content column, towards the old site's ~830 px. */
 :root {
-  --sl-color-accent-low: #052e16; /* green-950 */
-  --sl-color-accent: #22c55e; /* green-500 */
-  --sl-color-accent-high: #bbf7d0; /* green-200 */
-
-  --sl-color-white: #ffffff;
-  --sl-color-gray-1: #e4e7ec;
-  --sl-color-gray-2: #e4e7ec; /* body text (--sl-color-text) */
-  --sl-color-gray-5: #262626; /* borders */
-  --sl-color-gray-6: #262626; /* title band and TOC borders */
-  --sl-color-hairline-shade: #262626; /* header and sidebar borders */
-  --sl-color-black: #111111;
-  --sl-color-bg-nav: #111111;
-  --sl-color-bg-sidebar: #111111;
-
-  /* A wider content column, towards the old site's ~830 px. */
   --sl-content-width: 52rem;
 }
 
-/* Page title and content headings: green, emerald, teal. Scoped to the page, so the sidebar's
-   and the TOC's headings keep Starlight's colours. */
-main h1#_top {
-  color: #22c55e; /* green-500 */
-}
-.sl-markdown-content h2 {
-  color: #10b981; /* emerald-500 */
-}
-.sl-markdown-content h3 {
-  color: #14b8a6; /* teal-500 */
+/* Colours on screen only, so printing keeps Starlight's white-paper print palette. */
+@media screen {
+  /* Palette: Tailwind's greens for the accent, one #111 for page, header and sidebar,
+     #262626 for every border, and a softer white for body text. */
+  :root {
+    --sl-color-accent-low: #052e16; /* green-950 */
+    --sl-color-accent: #22c55e; /* green-500 */
+    --sl-color-accent-high: #bbf7d0; /* green-200 */
+
+    --sl-color-white: #ffffff;
+    --sl-color-gray-1: #e4e7ec;
+    --sl-color-gray-2: #e4e7ec; /* body text (--sl-color-text) */
+    --sl-color-gray-5: #262626; /* borders */
+    --sl-color-gray-6: #262626; /* title band and TOC borders */
+    --sl-color-hairline-shade: #262626; /* header and sidebar borders */
+    --sl-color-black: #111111;
+    --sl-color-bg-nav: #111111;
+    --sl-color-bg-sidebar: #111111;
+  }
+
+  /* Page title and content headings: green, emerald, teal. Scoped to the page, so the sidebar's
+     and the TOC's headings keep Starlight's colours. */
+  main h1#_top {
+    color: #22c55e; /* green-500 */
+  }
+  .sl-markdown-content h2 {
+    color: #10b981; /* emerald-500 */
+  }
+  .sl-markdown-content h3 {
+    color: #14b8a6; /* teal-500 */
+  }
+
+  /* Current sidebar entry: green text on a dark green fill, not Starlight's solid block. */
+  .sidebar-content a[aria-current='page'],
+  .sidebar-content a[aria-current='page']:hover,
+  .sidebar-content a[aria-current='page']:focus {
+    color: var(--sl-color-accent);
+    background-color: var(--sl-color-accent-low);
+  }
+
+  /* Site title: white. */
+  .site-title {
+    color: #ffffff;
+  }
 }
 
-/* Current sidebar entry: green text on a dark green fill, not Starlight's solid block. */
-.sidebar-content a[aria-current='page'],
-.sidebar-content a[aria-current='page']:hover,
-.sidebar-content a[aria-current='page']:focus {
-  color: var(--sl-color-accent);
-  background-color: var(--sl-color-accent-low);
-}
-
-/* Header logo: the old site's tint, and a white title at body size. */
+/* Header logo: the old site's tint, and the title at body size. */
 .site-title {
-  color: #ffffff;
   font-size: var(--sl-text-base);
 }
 .site-title img {
