@@ -8,7 +8,7 @@ approved:
 
 # Plan: Move the site from Nextra to Astro + Starlight (CW-1)
 
-**Status:** Phase 0 ✅ · Phase 1 ✅ · Phase 2 ✅ · Phase 3 🔒 · Phase 4 ⬜ · Phase 5 ⬜
+**Status:** Phase 0 ✅ · Phase 1 ✅ · Phase 2 ✅ · Phase 3 ⏸ · Phase 4 ⬜ · Phase 5 ⬜
 
 Requirements: [the CW-1 proposal](../proposals/astro-starlight-migration.md). Rebuild the site on
 Astro + Starlight with every page, image and URL kept, bring every dependency current (the held
@@ -431,7 +431,7 @@ redirects (D3).
 the owner has ruled on what remains; `npm run lint` (if kept) passes; the build and the Phase 2 URL
 list still pass; `vercel.json` is valid against Vercel's schema and names the Astro framework.
 
-**Completion log** — _status: 🔒 blocked (was 🟡 in progress)_
+**Completion log** — _status: ⏸ paused_
 
 Worked 2026-12-11 (ATR-751) on `cw-1-p3`, off `dev`. Every dependency is at its latest release and
 `vercel.json` builds `dev` as Astro (D7). The one criterion not met is `npm audit`: the 6 `css-what`
@@ -600,6 +600,7 @@ word) must watch, because only a live deploy proves it.
 **Ruling** (operator, relayed by the Director, 2026-12-11): "D7 B" → Phase 3 adds vercel.json (framework astro, npm run build, dist, trailingSlash false); Phase 4 adds its /nextjs/* redirects there; Phase 5 only checks it. Owner confirms IMAGE_ENC_KEY is set in all Vercel environments.
 
 ### D8: npm audit still reports 6 moderate advisories, all css-what 7.0.0 (GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942, GHSA-9j36-46c5-8qff) under svgo 4.1.0 (its latest) under astro 7.5.1. Astro loads svgo only when a config opts into svgoOptimizer, which this site's doesn't, so the build never runs it. Accept them, or add an overrides entry for css-what?
-**Status:** 🛑 paused · phase 3 · risk shared · rework S
+**Status:** ✅ confirmed · phase 3 · risk shared · rework S
 **Options:** A: accept the 6 advisories; no override, and Phase 3 closes with npm audit as is · B: add "overrides": { "css-what": "8.1.0" } to package.json (tested, reverted: npm audit 0, svgo optimize runs with it); drop it once svgo takes css-what 8 **Recommend:** A, because the vulnerable code never runs in this build (svgo is opt-in and unused), and an override is the kind of pin this move set out to remove (the zod one); B if you want npm audit at 0
 **Stopped at:** every Phase 3 step and check done except npm audit; done so far: aef0571, 5e022e2, c1ac8c7
+**Ruling** (operator, relayed by the Director, 2026-12-11): "D8 A."
