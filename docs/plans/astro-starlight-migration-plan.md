@@ -603,8 +603,8 @@ pushed or deployed: the release is the owner's `dev` → `main` pull request
   the three `/nextjs/*` → `/site/*` `redirects`, with the `$schema` line.
 - **Closed CW-1:** the proposal's frontmatter is `status: fixed` with `atr: [ATR-756]` (added after the codex review); `index generate` (up to date, no
   ticket sections to change); the docs index lists the plan as Done and the proposal as fixed;
-  the status line and the queue row are ✅. CW-2's and CW-3's Notes still read "Blocked: CW-1",
-  left to the Director or the owner once this merges (a worker updates only its own row).
+  the status line and the queue row are ✅. CW-2's and CW-3's "Blocked: CW-1" Notes are
+  cleared, on the Director's request.
 
 **Evidence** (scripts and output in the worker's worktree, `.tmp/cw-1-p5/`):
 

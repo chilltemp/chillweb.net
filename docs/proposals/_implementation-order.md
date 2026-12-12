@@ -27,5 +27,5 @@ is a one-line diff. Never align it, and never remove the comment above it. Run `
 | # | Item | Sprint | Status | Notes |
 | --- | --- | --- | --- | --- |
 | CW-1 | [`plans/astro-starlight-migration-plan`](../plans/astro-starlight-migration-plan.md) |  | ✅ complete |  |
-| CW-2 | [`proposals/teaching-the-agents-writeup`](teaching-the-agents-writeup.md) |  | ⬜ not started | Blocked: CW-1, the move to Astro + Starlight |
-| CW-3 | [`proposals/starlight-theming`](starlight-theming.md) |  | ⬜ not started | Blocked: CW-1, the move to Astro + Starlight |
+| CW-2 | [`proposals/teaching-the-agents-writeup`](teaching-the-agents-writeup.md) |  | ⬜ not started |  |
+| CW-3 | [`proposals/starlight-theming`](starlight-theming.md) |  | ⬜ not started |  |
